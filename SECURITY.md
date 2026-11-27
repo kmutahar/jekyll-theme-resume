@@ -14,7 +14,7 @@ The following versions of `jekyll-theme-resume` currently receive security updat
 
 ## Our Dependency Monitoring
 
-The checked-in [Dependabot configuration](.github/dependabot.yml) schedules daily Bundler dependency updates and weekly GitHub Actions updates. The repository also contains [Mend configuration](.whitesource) with a `LOW` minimum issue severity. These files describe configuration, not proof that a hosted service is enabled or that all alerts are resolved. No CodeQL workflow is checked in.
+The checked-in [Dependabot configuration](.github/dependabot.yml) schedules daily Bundler dependency updates and weekly GitHub Actions updates. This file describes configuration, not proof that all alerts are resolved. No CodeQL workflow is checked in.
 
 ## Reporting a Vulnerability
 

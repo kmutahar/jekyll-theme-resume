@@ -2,7 +2,7 @@
 
 > **Authoritative Single Source of Truth**: This document is the master instruction manual for all AI coding assistants, autonomous agents, and pair programmers (Google Antigravity, Cursor, Warp, Copilot, Claude Code, Codex, etc.) working in this repository.
 > 
-> *Note for Claude Code / Warp users*: [`CLAUDE.md`](CLAUDE.md) and [`WARP.md`](WARP.md) reference this master document. Do not create separate diverging guides; maintain all guidance in this file.
+> *Note for Claude Code users*: [`CLAUDE.md`](CLAUDE.md) references this master document. Do not create separate diverging guides; maintain all guidance in this file.
 
 **jekyll-theme-resume** is a Ruby gem / Jekyll theme for data-driven, multilingual resume and CV websites. One locale-agnostic layout renders every language, LTR or RTL, from per-language YAML data and locale files. Six locales ship with the theme: English (`en`), Arabic (`ar`), Spanish (`es`), French (`fr`), German (`de`), and Urdu (`ur`). 
 - **RubyGems**: https://rubygems.org/gems/jekyll-theme-resume
@@ -19,7 +19,7 @@ Language differences live only in data. Every language renders through the same 
 - **RTL** changes go in `_sass/_resume-rtl.scss` as language-neutral overrides under `html[dir="rtl"]`.
 
 ### Rule 2: Single Source of Truth for Agent Guidance
-Keep all project context and operational instructions in `AGENTS.md`. Maintain references in other companion pointer files ([`CLAUDE.md`](CLAUDE.md), [`WARP.md`](WARP.md)) but do not duplicate documentation.
+Keep all project context and operational instructions in `AGENTS.md`. Maintain the reference in the companion pointer file ([`CLAUDE.md`](CLAUDE.md)) but do not duplicate documentation.
 
 ### Rule 3: Roadmap-Driven Implementation
 All feature work is planned in [`FEATURE_ROADMAP.md`](FEATURE_ROADMAP.md). Before starting, consult the implementation brief in the roadmap for target files, schemas, and test criteria.
