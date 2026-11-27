@@ -228,6 +228,7 @@
   Section: Projects
   - Data: `resume_data.projects` filtered by `active == true`.
   - Microdata: Schema.org `CreativeWork` with author/creator person metadata.
+  - Description: Shown only when `enable_summary: true`, like role and course summaries.
   - Links: External project URLs with `target="_blank" rel="noopener nofollow noreferrer"` and
     inline print URL fallbacks, wrapped in dir="ltr" for RTL locales.
 {%- endcomment -%}
@@ -265,7 +266,9 @@
                             {%- endif -%}
                         </h4>
                     {%- endif -%}
-                    <p class="resume-item-copy">{{ project.description }}</p>
+                    {% if site.enable_summary == true and project.description and project.description != "" %}
+                        <p class="resume-item-copy">{{ project.description }}</p>
+                    {% endif %}
                 </div>
             {% endif %}
         {% endfor %}

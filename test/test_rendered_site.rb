@@ -418,6 +418,8 @@ class RenderedSiteTest < Minitest::Test
     doc = cv("en", "enable_summary" => false)
     refute_includes doc.text, "EN lead summary"
     refute_includes doc.text, "EN course summary"
+    refute_includes doc.text, "EN project description"
+    assert_includes cv("en").text, "EN project description"
   end
 
   def test_google_fonts_can_be_disabled

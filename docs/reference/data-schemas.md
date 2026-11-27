@@ -231,7 +231,7 @@ The file links below name the English and Arabic demo files; every other languag
 **Display Format:**
 - Project title appears as a bold heading (rendered as a clickable link if `url` is specified).
 - Second line displays: **Role • Duration**.
-- Project description appears as a paragraph below.
+- Project description appears as a paragraph below when `enable_summary: true` is configured in `_config.yml`.
 - In print and PDF versions, external URLs are automatically echoed in parentheses.
 
 ---

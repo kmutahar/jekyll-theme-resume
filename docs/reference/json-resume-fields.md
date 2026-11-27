@@ -32,9 +32,9 @@ Discovery links on CV pages and the `application/json` hosting requirement are c
 - Header languages follow `display_header_contact_info` and `resume_section.lang_header`.
   Section languages follow the existing section-placement rules.
 - The biography is `header.intro` only when `header_intro: true`; profile `about`
-  content is not used as a fallback. Work and volunteer summaries require
-  `enable_summary: true`. The avatar requires `resume_avatar: true` and uses the
-  same default image as the CV.
+  content is not used as a fallback. Work and volunteer summaries and project
+  descriptions require `enable_summary: true`. The avatar requires
+  `resume_avatar: true` and uses the same default image as the CV.
 - Email is exported when the contact bar or contact-me CTA is visible. Phone and
   location are exported only when the contact bar is visible. `enable_live: true`
   selects each live contact value independently, falling back to its base value

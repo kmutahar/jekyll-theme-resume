@@ -152,6 +152,7 @@ class JsonResumeExporterTest < Minitest::Test
   end
 
   def test_summary_and_avatar_visibility
+    assert_equal "Built it", (@site.data["en"]["projects"][0]["description"] = "Built it") && export.dig("projects", 0, "description")
     @site.config["enable_summary"] = false
     @site.config["resume_avatar"] = false
     @site.config["languages"]["en"].merge!("header_intro" => false, "about" => "Private profile biography")
@@ -159,6 +160,7 @@ class JsonResumeExporterTest < Minitest::Test
     refute result["basics"].key?("summary")
     refute result["basics"].key?("image")
     refute result["work"].first.key?("summary")
+    refute result["projects"].first.key?("description")
   end
 
   def test_live_contacts_and_fallback

@@ -253,6 +253,7 @@ module JekyllThemeResume
       if section == "languages"
         result["fluency"] = text(entry[header_languages? ? "descrp_short" : "description"])
       end
+      result.delete("description") if section == "projects" && @config["enable_summary"] != true
       result["roles"] = project_roles(entry) if section == "projects"
       compact(result)
     end
