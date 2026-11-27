@@ -52,8 +52,8 @@ Always leave the git working directory clean. Remove temporary test outputs, scr
 ### Rule 9: Release Files Are Owned by `bin/release`
 Never edit `CHANGELOG.md` or the version number in `jekyll-theme-resume.gemspec` (`spec.version`). Both are handled by `bin/release`; hand edits conflict with it.
 
-### Rule 10: Public Learnings Stay Generic
-`.trail/learnings/` is committed to a public repository. Write learnings only about this theme's code and workflow. Never include other projects, personal repositories, private notes, local paths, employers or personal data. If a learning is only about a finished task or a private setup, don't save it.
+### Rule 10: Keep Trail Learnings Local
+`.trail/` (including `.trail/learnings/`) is gitignored and stays local only. Never force-add or commit `.trail/` files to the repository.
 
 ## 2. Context Pointers & Master Index
 

@@ -32,6 +32,7 @@ log/
 # Agent metadata and audit workspaces
 .agents/
 .claude/
+.trail/
 graphify-out/
 ORIGINAL_REQUEST.md
 PROJECT.md
