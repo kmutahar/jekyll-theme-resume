@@ -272,6 +272,19 @@ class JsonResumeExporterTest < Minitest::Test
     assert_includes generated.find { |page| page.url == "/ur/resume.json" }.content, "اردو"
   end
 
+  def test_llms_txt_is_opt_in_and_links_cv_and_json
+    generate
+    refute(@site.pages.any? { |page| page.url == "/llms.txt" })
+    @site.pages.clear
+    @site.config["llms_txt"] = { "enabled" => true }
+    generate
+    text = @site.pages.find { |page| page.url == "/llms.txt" }.content
+    assert text.start_with?("# Jane\n\n> Engineer\n\n")
+    assert_includes text, "- [Jane, Engineer (en)](https://example.org/cv/en/cv/): CV page"
+    assert_includes text, "- [JSON Resume (en)](https://example.org/cv/en/resume.json)"
+    %w[base@example.org 123 wa.me].each { |secret| refute_includes text, secret }
+  end
+
   def test_static_collision_suppresses_root_and_discovery
     @site.static_files << Jekyll::StaticFile.new(@site, @directory, "en", "resume.json")
     generate

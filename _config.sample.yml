@@ -332,6 +332,9 @@ json_resume:
 # Details: docs/reference/json-ld-fields.md in the theme repository.
 json_ld:
   enabled: true
+# Optional /llms.txt linking each CV page and JSON Resume file (llmstxt.org).
+llms_txt:
+  enabled: false
 # Optional; social_links values remain URL strings.
 # social_usernames:
 #   github: octocat

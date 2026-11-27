@@ -351,6 +351,21 @@ json_ld:
 
 Output shape, field mappings and limits: [JSON-LD fields reference](json-ld-fields.md). Checking the output: [Validate structured data](../how-to/validate-structured-data.md).
 
+### 13b. llms.txt
+
+Off by default.
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| `llms_txt.enabled` | Boolean | `false` | `true` publishes `/llms.txt` ([llmstxt.org](https://llmstxt.org/)): the default language's name, `resume_title` and intro (when exported), then a link per language to its CV page and its JSON Resume file. |
+
+It is built from the JSON Resume export, so it follows `json_resume.privacy` and never includes contact details. JSON links appear only for languages with an export; an existing `/llms.txt` in the site is kept.
+
+```yaml
+llms_txt:
+  enabled: false
+```
+
 ### 14. Content Security Policy
 
 The theme ships no CSP header (static sites set headers at the host). It does emit inline code, so a strict `script-src` needs a hash for each inline script, or `'unsafe-inline'`.

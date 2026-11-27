@@ -22,6 +22,23 @@ module JekyllThemeResume
     end
   end
 
+  # Plain-text page with no layout or Liquid (used for /llms.txt).
+  class TextPage < Jekyll::PageWithoutAFile
+    def initialize(site, route, content)
+      super(site, site.source, "", File.basename(route))
+      self.content = content
+      data.merge!("layout" => nil, "permalink" => route, "sitemap" => false)
+    end
+
+    def render_with_liquid?
+      false
+    end
+
+    def place_in_layout?
+      false
+    end
+  end
+
   # Publishes each language's JSON Resume export as /<lang>/resume.json and the matching JSON-LD
   # script and Person @id to site.json_ld_pages[lang] (read by _includes/json-ld-resume.html).
   # Each language is exported at most once per build, so export warnings are not repeated.
@@ -38,6 +55,7 @@ module JekyllThemeResume
       documents = Hash.new { |cache, lang| cache[lang] = JsonResumeExporter.export(site, lang) }
       publish_json_resume(site, languages, documents)
       publish_json_ld(site, languages, documents)
+      publish_llms_txt(site, languages, documents)
     end
 
     private
@@ -81,6 +99,50 @@ module JekyllThemeResume
         site.config["json_ld_pages"][lang] = { "script" => JsonLdBuilder.script(graph),
                                                "person_id" => graph.dig("mainEntity", "@id") }
       end
+    end
+
+    # Opt-in /llms.txt (llmstxt.org): name, title and intro of the default language, then one
+    # link per language to its CV page and JSON Resume file. Uses only exported fields, so the
+    # JSON Resume privacy settings apply; contact details are never written.
+    def publish_llms_txt(site, languages, documents)
+      options = site.config["llms_txt"].is_a?(Hash) ? site.config["llms_txt"] : {}
+      return unless options["enabled"] == true
+
+      valid = languages.keys.select { |lang| ResumeValidator::LANG_KEY_REGEX.match?(lang.to_s) && documents[lang] }
+      default = site.config["default_lang"] || "en"
+      main = documents[valid.include?(default) ? default : valid.first]
+      return unless main
+      return if collision?(site, "/llms.txt")
+
+      site.pages << TextPage.new(site, "/llms.txt", llms_txt(site, main, valid, documents))
+    end
+
+    def llms_txt(site, main, langs, documents)
+      basics = main["basics"]
+      lines = ["# #{one_line(basics['name'])}", ""]
+      lines.push("> #{one_line(basics['label'])}", "") if basics["label"]
+      lines.push(basics["summary"].strip, "") if basics["summary"]
+      lines << "## CV"
+      langs.each do |lang|
+        doc = documents[lang]["basics"]
+        title = one_line([doc["name"], doc["label"]].compact.join(", ")).gsub(/[\[\]]/, "")
+        lines << "- [#{title} (#{lang})](#{doc['url']}): CV page" if doc["url"]
+        json = site.config["json_resume_routes"][lang]
+        lines << "- [JSON Resume (#{lang})](#{site_url(site, json)}): machine-readable copy in the JSON Resume format" if json
+      end
+      "#{lines.join("\n")}\n"
+    end
+
+    def one_line(value)
+      value.to_s.gsub(/[[:space:]]+/, " ").strip
+    end
+
+    def site_url(site, path)
+      root = site.config["url"].to_s.sub(%r{/+\z}, "")
+      base = site.config["baseurl"].to_s.gsub(%r{\A/+|/+\z}, "")
+      return path if root.empty?
+
+      [root, base, path.delete_prefix("/")].reject(&:empty?).join("/")
     end
 
     def selected_languages(languages, options)
