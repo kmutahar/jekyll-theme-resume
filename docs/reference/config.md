@@ -366,6 +366,21 @@ llms_txt:
   enabled: false
 ```
 
+### 13c. ATS plain-text export
+
+Off by default.
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| `ats_export.enabled` | Boolean | `false` | `true` publishes `/exports/<lang>/resume.txt` and `/exports/<lang>/resume.md` for every language: uppercase (txt) or `##` (md) section titles from `locale.ui.section_titles`, in `resume_section_order`, with dates on a tab-indented line (txt). |
+
+Built from the JSON Resume export, so it follows `json_resume.privacy`, contains no HTML, and uses UTF-8 with LF line endings. Languages whose export fails validation are skipped; an existing file at the same path is kept.
+
+```yaml
+ats_export:
+  enabled: false
+```
+
 ### 14. Content Security Policy
 
 The theme ships no CSP header (static sites set headers at the host). It does emit inline code, so a strict `script-src` needs a hash for each inline script, or `'unsafe-inline'`.

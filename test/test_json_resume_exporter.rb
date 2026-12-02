@@ -287,6 +287,27 @@ class JsonResumeExporterTest < Minitest::Test
     %w[base@example.org 123 wa.me].each { |secret| refute_includes text, secret }
   end
 
+  def test_ats_export_is_opt_in_and_plain
+    generate
+    refute(@site.pages.any? { |page| page.url.start_with?("/exports/") })
+    @site.pages.clear
+    ui = { "present" => "Present", "section_titles" => { "experience" => "Experience" } }
+    @site.data["locales"]["en"]["ui"] = ui
+    @site.config["ats_export"] = { "enabled" => true }
+    generate
+    txt = @site.pages.find { |page| page.url == "/exports/en/resume.txt" }.content
+    md = @site.pages.find { |page| page.url == "/exports/en/resume.md" }.content
+    assert txt.start_with?("JANE\n")
+    assert_includes txt, "EXPERIENCE\n\nLead, Acme\n\t2020-02 - Present"
+    assert_includes md, "## Experience\n\n### Lead, Acme\n*2020-02 - Present*"
+    rendered = Jekyll::Renderer.new(@site, @site.pages.find { |page| page.url == "/exports/en/resume.md" }).run
+    assert_equal md, rendered
+    [txt, md].each do |text|
+      refute_match(%r{<[a-z/]|&[a-z#]+;|\r|\{\{}i, text)
+      assert_equal "UTF-8", text.encoding.name
+    end
+  end
+
   def test_static_collision_suppresses_root_and_discovery
     @site.static_files << Jekyll::StaticFile.new(@site, @directory, "en", "resume.json")
     generate

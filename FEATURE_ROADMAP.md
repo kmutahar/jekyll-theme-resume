@@ -20,7 +20,6 @@
 | P2 | 2.13 | Right-to-Left (RTL) Specialized Web Typography & Custom Font Stacks | [#237](https://github.com/kmutahar/jekyll-theme-resume/issues/237) |
 | P3 | 3.2 | Automated Headless PDF Generation in CI/CD (GitHub Actions / Playwright) | [#238](https://github.com/kmutahar/jekyll-theme-resume/issues/238) |
 | P3 | 3.3 | Digital Contact Card (vCard / `.vcf`) Generator & Download | [#239](https://github.com/kmutahar/jekyll-theme-resume/issues/239) |
-| P3 | 3.4 | ATS Plain-Text & Markdown Resume Export (`resume.txt` / `resume.md`) | [#240](https://github.com/kmutahar/jekyll-theme-resume/issues/240) |
 | P3 | 3.5 | JSON Resume Importer CLI (`bin/import-json-resume`) | [#241](https://github.com/kmutahar/jekyll-theme-resume/issues/241) |
 | P3 | 3.6 | Automated ATS Compatibility Linter (`bin/lint-ats`) | [#242](https://github.com/kmutahar/jekyll-theme-resume/issues/242) |
 | P4 | 4.2 | Interactive Career Timeline Visualization | [#16](https://github.com/kmutahar/jekyll-theme-resume/issues/16) |
@@ -291,23 +290,6 @@ Generate standard digital contact card (`.vcf`) files from `header.yml` data for
 - [ ] Non-ASCII characters (Arabic, Urdu, accented Latin names) are correctly encoded.
 - [ ] Contact button respects all-locale parity and print hiding rules.
 - [ ] Private or omitted fields in `header.yml` leave no empty vCard fields.
-
-### Feature 3.4: ATS Plain-Text & Markdown Resume Export (`/resume.txt` / `/resume.md`)
-
-**Issue:** [#240](https://github.com/kmutahar/jekyll-theme-resume/issues/240) · **Branch:** `feature/ats-plaintext-export` · **Closure:** `Closes #240`
-
-Generate clean, machine-parseable plain-text (`.txt`) and Markdown (`.md`) resume files for each locale, formatted specifically for direct copy-pasting into corporate ATS application portals.
-
-**Files:** Create `_plugins/ats_export_generator.rb` or template pages `assets/exports/resume.txt`, update `_config.sample.yml`, `docs/reference/config.md`, and all `_data/locales/*.yml`.
-
-**Implementation contract:** Read the active language resume data and render an unstyled, plain-text document with standardized uppercase section titles (e.g., `EXPERIENCE`, `EDUCATION`, `SKILLS`), standardized bullet points, and tab-separated date alignments. Exclude HTML tags, SVG markup, and styling artifacts. Files are emitted at `/exports/<lang>/resume.txt` and `/exports/<lang>/resume.md`.
-
-**Acceptance criteria:**
-
-- [ ] Generated `.txt` and `.md` files contain zero HTML tags or Liquid artifacts.
-- [ ] Section titles follow standard ATS parsing conventions in English and localized equivalents.
-- [ ] Character encoding is strict UTF-8 with clean line endings (LF).
-- [ ] All active resume sections appear in the configured `resume_section_order`.
 
 ### Feature 3.5: JSON Resume Importer CLI (`bin/import-json-resume`)
 

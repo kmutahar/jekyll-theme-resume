@@ -335,6 +335,9 @@ json_ld:
 # Optional /llms.txt linking each CV page and JSON Resume file (llmstxt.org).
 llms_txt:
   enabled: false
+# Optional plain-text and Markdown copies at /exports/<lang>/resume.txt and resume.md for ATS forms.
+ats_export:
+  enabled: false
 # Optional; social_links values remain URL strings.
 # social_usernames:
 #   github: octocat

@@ -2,6 +2,7 @@
 
 require_relative "../lib/jekyll-theme-resume/json_ld_builder"
 require_relative "../lib/jekyll-theme-resume/json_resume_exporter"
+require_relative "../lib/jekyll-theme-resume/ats_text_renderer"
 require_relative "../lib/jekyll-theme-resume/resume_validator"
 
 module JekyllThemeResume
@@ -37,6 +38,11 @@ module JekyllThemeResume
     def place_in_layout?
       false
     end
+
+    # Keeps Jekyll's Markdown converter from turning a .md route into HTML.
+    def extname
+      ".txt"
+    end
   end
 
   # Publishes each language's JSON Resume export as /<lang>/resume.json and the matching JSON-LD
@@ -56,6 +62,7 @@ module JekyllThemeResume
       publish_json_resume(site, languages, documents)
       publish_json_ld(site, languages, documents)
       publish_llms_txt(site, languages, documents)
+      publish_ats_export(site, languages, documents)
     end
 
     private
@@ -115,6 +122,30 @@ module JekyllThemeResume
       return if collision?(site, "/llms.txt")
 
       site.pages << TextPage.new(site, "/llms.txt", llms_txt(site, main, valid, documents))
+    end
+
+    # Opt-in /exports/<lang>/resume.txt and resume.md for pasting into ATS forms. Built from the
+    # JSON Resume export, so the json_resume.privacy settings apply.
+    def publish_ats_export(site, languages, documents)
+      options = site.config["ats_export"].is_a?(Hash) ? site.config["ats_export"] : {}
+      return unless options["enabled"] == true
+
+      locales = site.data["locales"].is_a?(Hash) ? site.data["locales"] : {}
+      order = Array(site.config["resume_section_order"]).filter_map do |s|
+        [s, JsonResumeExporter::SECTIONS[s]] if JsonResumeExporter::SECTIONS[s]
+      end
+      languages.each_key do |lang|
+        next unless ResumeValidator::LANG_KEY_REGEX.match?(lang.to_s) && documents[lang]
+
+        locale = locales[lang] || locales[site.config["default_lang"]] || {}
+        args = { order: order, titles: locale.dig("ui", "section_titles") || {}, present: locale.dig("ui", "present") }
+        { txt: "resume.txt", md: "resume.md" }.each do |format, file|
+          route = "/exports/#{lang}/#{file}"
+          next if collision?(site, route)
+
+          site.pages << TextPage.new(site, route, AtsTextRenderer.render(documents[lang], format: format, **args))
+        end
+      end
     end
 
     def llms_txt(site, main, langs, documents)
