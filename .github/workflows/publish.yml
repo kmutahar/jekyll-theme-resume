@@ -28,7 +28,7 @@ jobs:
     # 2. Set up the Ruby environment.
     # setup-ruby is the official way to manage Ruby versions in GitHub Actions.
     - name: Set up Ruby
-      uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+      uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
       with:
         ruby-version: '3.4'
         bundler-cache: true # Automatically runs 'bundle install' and caches gems
@@ -36,7 +36,7 @@ jobs:
     # 3. Authenticate to RubyGems.org with a short-lived OIDC token (Trusted Publishing).
     # The gem's Trusted Publisher on rubygems.org must list this repo and publish.yml.
     - name: Configure RubyGems credentials
-      uses: rubygems/configure-rubygems-credentials@dc5a8d8553e6ee01fc26761a49e99e733d17954a # v2.1.0
+      uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
 
     # 4. Build the gem from the .gemspec and push it to RubyGems.org.
     - name: Publish to RubyGems
