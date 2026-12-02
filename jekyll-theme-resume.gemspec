@@ -7,7 +7,7 @@ Gem::Specification.new do |spec|
   spec.email         = ["contact@mutahar.me"]
 
   spec.summary       = "A data-driven, multilingual (LTR and RTL) Jekyll resume theme with six built-in locales."
-  spec.homepage      = "https://www.mutahar.me/jekyll-theme-resume"
+  spec.homepage      = "https://jekyll-theme-resume.mutahar.me/"
   spec.license       = "MIT"
 
   spec.platform      = Gem::Platform::RUBY # Specifies this is a pure Ruby gem (works on all platforms)
@@ -16,7 +16,7 @@ Gem::Specification.new do |spec|
   spec.metadata      = {
     "bug_tracker_uri"   => "https://github.com/kmutahar/jekyll-theme-resume/issues",
     "changelog_uri"     => "https://github.com/kmutahar/jekyll-theme-resume/blob/main/CHANGELOG.md",
-    "documentation_uri" => "https://github.com/kmutahar/jekyll-theme-resume#readme",
+    "documentation_uri" => "https://jekyll-theme-resume.mutahar.me/docs/",
     "homepage_uri"      =>  spec.homepage,
     "source_code_uri"   => "https://github.com/kmutahar/jekyll-theme-resume/",
     "allowed_push_host" => "https://rubygems.org" # Security lock to prevent pushing to wrong host
@@ -47,7 +47,7 @@ Gem::Specification.new do |spec|
     Thank you for installing jekyll-theme-resume!
     
     To get started, check the setup instructions:
-    https://github.com/kmutahar/jekyll-theme-resume#readme
+    https://jekyll-theme-resume.mutahar.me/docs/
     --------------------------------------------------
   MSG
 
