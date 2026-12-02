@@ -4,6 +4,31 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [1.4.0] - 2026-12-02
+
+### Added
+* Add opt-in plain-text and Markdown resume export ([`efb4c22`](https://github.com/kmutahar/jekyll-theme-resume/commit/efb4c22805a6df268bd9bb00fd191407767fe108))
+
+* Add opt-in /llms.txt generator ([`26ca8f3`](https://github.com/kmutahar/jekyll-theme-resume/commit/26ca8f3f5d9d0a2c5add059340cbd4192c61ba41))
+
+
+### Changed
+* Bump demo to 8e6432a ([`11392e2`](https://github.com/kmutahar/jekyll-theme-resume/commit/11392e2d040936009f49b9b9b0ce54a9595c7a90))
+
+* Bump the github-actions group across 1 directory with 2 updates ([`8f3a998`](https://github.com/kmutahar/jekyll-theme-resume/commit/8f3a99830f04c7f08802e5f3b97e0ac558ef2a4a))
+
+* Gate project descriptions behind enable_summary ([`eacfdea`](https://github.com/kmutahar/jekyll-theme-resume/commit/eacfdea5e1e6829c23191eb3e9f9e448947aac33))
+
+* Keep .trail learnings local and remove from git tracking ([`211c75e`](https://github.com/kmutahar/jekyll-theme-resume/commit/211c75ee143c8bbfa1680ad1cf8fd6afc46f8c7d))
+
+
+### Fixed
+* Localize page title and description per language ([`5f8b859`](https://github.com/kmutahar/jekyll-theme-resume/commit/5f8b85905be4bec2f3bc897df618ce51fed592ec))
+
+
+### Removed
+* Remove unused Mend config and WARP.md pointer ([`6b83b2b`](https://github.com/kmutahar/jekyll-theme-resume/commit/6b83b2b49b9abd2ac58791c6043e961111beeac6))
+
 ## [1.3.3] - 2026-11-15
 
 ### Added
@@ -531,6 +556,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Initial commit (New Theme Template) ([`00af662`](https://github.com/kmutahar/jekyll-theme-resume/commit/00af6628dfec7aefe0ef7d7083bf98c9713a5ffd))
 
+[1.4.0]: https://github.com/kmutahar/jekyll-theme-resume/compare/v1.3.3...v1.4.0
 [1.3.3]: https://github.com/kmutahar/jekyll-theme-resume/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/kmutahar/jekyll-theme-resume/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/kmutahar/jekyll-theme-resume/compare/v1.3.0...v1.3.1
