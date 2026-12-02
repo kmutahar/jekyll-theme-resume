@@ -10,6 +10,8 @@ module JekyllThemeResume
   # t_id: profile) so hreflang.html and language-switcher.html match generated and
   # hand-authored pages identically.
   class ResumePagesGenerator < Jekyll::Generator
+    CV_LAYOUTS = %w[resume profile].freeze
+
     safe true
     # priority :low: run after physical pages are parsed, so collision checks are accurate.
     priority :low
@@ -33,9 +35,27 @@ module JekyllThemeResume
         profile_url = lang == default_lang ? "/" : "/#{lang}/"
         synthesize_or_warn(site, "profile", lang, profile_url, lang_cfg)
       end
+
+      localize_seo(site, languages)
     end
 
     private
+
+    # {% seo %} reads page.title/page.description, which fall back to the one site-wide pair.
+    # Fill them per language (name - resume_title; resume_title, address) unless the page sets its own.
+    def localize_seo(site, languages)
+      site.pages.each do |page|
+        next unless CV_LAYOUTS.include?(page.data["layout"])
+
+        cfg = languages[page.data["lang"]]
+        next unless cfg.is_a?(Hash)
+
+        title = [cfg["name"], cfg["resume_title"]].map(&:to_s).reject(&:empty?).join(" - ")
+        page.data["title"] ||= title unless title.empty?
+        description = [cfg["resume_title"], cfg["address"]].map(&:to_s).reject(&:empty?).join(", ")
+        page.data["description"] ||= description unless description.empty?
+      end
+    end
 
     def synthesize_or_warn(site, layout, lang, permalink, lang_cfg)
       return if existing_page?(site, layout, lang, permalink)

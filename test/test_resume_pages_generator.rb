@@ -82,6 +82,23 @@ class ResumePagesGeneratorTest < Minitest::Test
     assert_equal "/es/", page(site, "profile", "es").data["permalink"]
   end
 
+  def test_seo_title_and_description_come_from_each_language
+    site = build_site({ "en" => { "url" => "/en/cv/", "name" => "Jane", "resume_title" => "Engineer", "address" => "Oslo" },
+                        "ar" => { "url" => "/ar/cv/", "name" => "جين", "resume_title" => "مهندسة" } })
+
+    assert_equal "Jane - Engineer", page(site, "resume", "en").data["title"]
+    assert_equal "Engineer, Oslo", page(site, "profile", "en").data["description"]
+    assert_equal "جين - مهندسة", page(site, "resume", "ar").data["title"]
+    assert_equal "مهندسة", page(site, "resume", "ar").data["description"]
+  end
+
+  def test_seo_keeps_page_authored_title
+    front_matter = "---\nlayout: resume\nlang: en\npermalink: /en/cv/\ntitle: Mine\n---\n"
+    site = build_site({ "en" => { "url" => "/en/cv/", "name" => "Jane" } }, pages: { "en.md" => front_matter })
+
+    assert_equal "Mine", page(site, "resume", "en").data["title"]
+  end
+
   def test_skips_language_with_hand_authored_page
     front_matter = <<~FM
       ---
