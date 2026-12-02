@@ -60,3 +60,12 @@ jobs:
         files: "*.gem"
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    # 7. Tell the project website to rebuild from this tag. Runs last so a failure cannot block the release.
+    # SITE_DISPATCH_TOKEN: fine-grained token with "Contents: read and write" on the site repo only.
+    - name: Trigger website rebuild
+      env:
+        GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+      run: |
+        gh api repos/kmutahar/jekyll-theme-resume-site/dispatches \
+          -f event_type=theme-release -f "client_payload[tag]=$GITHUB_REF_NAME"
