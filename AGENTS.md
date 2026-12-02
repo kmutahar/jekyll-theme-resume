@@ -52,6 +52,8 @@ Always leave the git working directory clean. Remove temporary test outputs, scr
 ### Rule 9: Release Files Are Owned by `bin/release`
 Never edit `CHANGELOG.md` or the version number in `jekyll-theme-resume.gemspec` (`spec.version`). Both are handled by `bin/release`; hand edits conflict with it.
 
+GitHub immutable releases are on for this repo. Once a release is published, its tag and assets can never change and the tag name can never be reused, so a bad release means a new patch version. `publish.yml` already uploads the `.gem` before publishing; if you add a step that edits a release or adds assets afterwards, it will fail. Release only from a verified, pushed `main`.
+
 ### Rule 10: Keep Trail Learnings Local
 `.trail/` (including `.trail/learnings/`) is gitignored and stays local only. Never force-add or commit `.trail/` files to the repository.
 
