@@ -31,6 +31,7 @@ Gem::Specification.new do |spec|
     f.match(%r!^(assets|_data|_layouts|_includes|_sass|_plugins|lib|bin|LICENSE|README|CHANGELOG|CODE_OF_CONDUCT|SECURITY|docs|_config\.sample\.yml|404|403|500)!i) &&
       File.file?(f) &&
       f != "bin/release" &&
+      f != "bin/verify" &&
       f != "bin/check-data-keys" &&
       f != "lib/jekyll-theme-resume/template_key_checker.rb" &&
       f != "docs/COMPLETED_AUDIT.md" &&

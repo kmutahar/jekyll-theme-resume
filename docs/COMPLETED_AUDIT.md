@@ -81,3 +81,4 @@ A line-by-line review added rendered-HTML, validator-rule, generator and packagi
 | Address kept out of meta descriptions unless contact details are public | `resume_title, address` was published in CV and profile page descriptions even with both contact settings off | Needs `display_header_contact_info: true` and `export_contact_info` not `false` |
 | Error-page navigation label and reload button follow the visitor's language | The landmark label was hard-coded English and the reload button kept the default language | `ui.error_nav_label` in all six locales |
 | `check-data-keys` fails on a missing or unreadable config | It fell back to another config, or none, without saying so | Same rule as `validate-resume` |
+| `bin/verify` excluded from the gem | A repository-only script shipped to consumers | `test/test_packaging.rb` lists it |
