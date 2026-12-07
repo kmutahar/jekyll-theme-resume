@@ -186,6 +186,18 @@ class TemplateKeyCheckerTest < Minitest::Test
     assert_includes help, "Usage: check-data-keys"
   end
 
+  def test_missing_or_broken_config_fails
+    Dir.mktmpdir("test_template_key_checker_config_") do |dir|
+      broken = File.join(dir, "broken.yml")
+      File.write(broken, "languages: [unclosed\n")
+
+      [File.join(dir, "absent.yml"), broken].each do |config|
+        checker = JekyllThemeResume::TemplateKeyChecker.new(SAMPLE_DATA_DIR, config_path: config)
+        capture_io { assert_equal 1, checker.check(quiet: true), config }
+      end
+    end
+  end
+
   def test_missing_data_directory_warns_and_fails_only_with_fail_on_warnings
     checker = JekyllThemeResume::TemplateKeyChecker.new("/nonexistent/dir")
     capture_io { assert_equal 0, checker.check(quiet: true) }

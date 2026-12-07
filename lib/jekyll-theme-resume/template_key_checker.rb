@@ -72,17 +72,21 @@ module JekyllThemeResume
       @lang_dirs = {}
     end
 
-    # Runs the check. Returns 0 unless fail_on_warnings is true and warnings were
-    # found — this checker only ever produces warnings, never hard errors, matching
-    # the original script's "advisory only" design.
+    # Runs the check. Template findings are advisory (exit 0 unless fail_on_warnings).
+    # A missing explicit config or an unreadable config exits 1, like ResumeValidator.
     def check(verbose: false, quiet: false, fail_on_warnings: false)
       @verbose = verbose
       @quiet = quiet
       @warnings.clear
+      @config_error = nil
 
       log_info("🔍 Checking theme templates against data keys in '#{@data_dir}'...")
 
       languages = load_language_config
+      if @config_error
+        puts color(:yellow, "✗ #{@config_error}")
+        return 1
+      end
       languages = discover_languages if languages.empty?
 
       if languages.empty?
@@ -171,6 +175,11 @@ module JekyllThemeResume
     end
 
     def load_site_config
+      if @config_path && !File.file?(@config_path)
+        @config_error = "Config file '#{@config_path}' does not exist."
+        return nil
+      end
+
       cfg_file = [
         @config_path,
         File.join(@data_dir, "_config.yml"),
@@ -182,7 +191,8 @@ module JekyllThemeResume
 
       log_info("⚙️  Using config '#{cfg_file}'")
       YAML.safe_load_file(cfg_file, permitted_classes: [Date, Time])
-    rescue Psych::SyntaxError, ArgumentError
+    rescue Psych::Exception, ArgumentError => e
+      @config_error = "Config '#{cfg_file}' could not be read: #{e.message}"
       nil
     end
 
