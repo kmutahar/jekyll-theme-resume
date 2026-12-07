@@ -711,22 +711,23 @@ class RenderedSiteTest < Minitest::Test
   end
 
   # Runs the error page's inline language-detection script in Node against a stub DOM and
-  # returns what it wrote: [block lang, title text, home href].
+  # returns what it wrote: [block lang, title text, home href, nav attributes, reload text].
   def run_error_script(page, pathname)
     skip "node is not installed" unless system("node --version", out: File::NULL, err: File::NULL)
     script = page.css("script:not([type])").map(&:text).find { |js| js.include?("error-lang-i18n") }
     stub = <<~JS
       const el = () => ({ attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, textContent: "", href: "" });
-      const title = el(), message = el(), block = el(), home = el();
+      const title = el(), message = el(), block = el(), home = el(), nav = el(), reload = el();
       block.querySelector = (sel) => (sel === ".error-title" ? title : message);
       const nodes = { "error-lang-i18n": { textContent: #{page.at_css('#error-lang-i18n').text.to_json} },
-                      "error-lang-block": block, "error-home-btn": home };
+                      "error-lang-block": block, "error-home-btn": home,
+                      "error-actions": nav, "error-reload-btn": reload };
       let ready;
       global.document = { getElementById: (id) => nodes[id], addEventListener: (_e, fn) => { ready = fn; } };
       global.window = { location: { pathname: #{pathname.to_json} } };
       #{script}
       ready();
-      console.log(JSON.stringify([block.attrs.lang, title.textContent, home.href]));
+      console.log(JSON.stringify([block.attrs.lang, title.textContent, home.href, nav.attrs, reload.textContent]));
     JS
     out, status = Open3.capture2("node", "-e", stub)
     assert status.success?, "error page script crashed"
@@ -737,6 +738,17 @@ class RenderedSiteTest < Minitest::Test
     lang, title, home = run_error_script(html("404.html"), "/ar/missing/page")
     assert_equal ["ar", locale("ar")["error_pages"]["404"]["title"], "/ar/"], [lang, title, home]
     assert_equal "en", run_error_script(html("404.html"), "/nowhere")[0], "unprefixed paths use default_lang"
+  end
+
+  def test_error_page_script_translates_the_navigation_and_reload_button
+    page = html("500.html")
+    refute_nil page.at_css("#error-actions[aria-label]")
+    refute_nil page.at_css("#error-reload-btn")
+
+    *, nav, reload = run_error_script(page, "/ar/missing")
+    ui = locale("ar")["ui"]
+    assert_equal({ "aria-label" => ui["error_nav_label"], "lang" => "ar", "dir" => "rtl" }, nav)
+    assert_equal ui["reload_page"], reload
   end
 
   def test_error_page_script_honours_baseurl

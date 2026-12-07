@@ -22,6 +22,7 @@ ui:
   language_switcher: "محدد اللغة"
   language_name: "العربية"
   reload_page: "إعادة تحميل الصفحة"
+  error_nav_label: "التنقل في صفحة الخطأ"
   section_titles:
     experience: "الخبرات العملية"
     education: "التعليم"

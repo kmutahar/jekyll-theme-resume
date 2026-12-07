@@ -22,6 +22,7 @@ ui:
   language_switcher: "Language Selector"
   language_name: "English"
   reload_page: "Reload Page"
+  error_nav_label: "Error page navigation"
   section_titles:
     experience: "Experience"
     education: "Education"

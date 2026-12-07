@@ -22,6 +22,7 @@ ui:
   language_switcher: "Sprachauswahl"
   language_name: "Deutsch"
   reload_page: "Seite neu laden"
+  error_nav_label: "Navigation der Fehlerseite"
   section_titles:
     experience: "Berufserfahrung"
     education: "Ausbildung"

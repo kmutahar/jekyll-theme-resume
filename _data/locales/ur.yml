@@ -22,6 +22,7 @@ ui:
   language_switcher: "زبان کا انتخاب"
   language_name: "اردو"
   reload_page: "صفحہ دوبارہ لوڈ کریں"
+  error_nav_label: "غلطی کے صفحے کی نیویگیشن"
   section_titles:
     experience: "تجربہ"
     education: "تعلیم"

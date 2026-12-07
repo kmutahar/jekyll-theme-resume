@@ -62,6 +62,8 @@ provides an integer or string.
                 "title": {{ error_data.title | default: "Error" | jsonify | replace: '<', '\u003c' }},
                 "message": {{ error_data.message | default: "An error has occurred." | jsonify | replace: '<', '\u003c' }},
                 "direction": {{ locale.direction | jsonify | replace: '<', '\u003c' }},
+                "nav_label": {{ locale.ui.error_nav_label | default: "Error page navigation" | jsonify | replace: '<', '\u003c' }},
+                "reload_label": {{ locale.ui.reload_page | default: "Reload Page" | jsonify | replace: '<', '\u003c' }},
                 "home_label": {{ locale.ui.home | default: "Home" | jsonify | replace: '<', '\u003c' }},
                 "home_url": {{ home_url | relative_url | jsonify | replace: '<', '\u003c' }}
             }{% unless forloop.last %},{% endunless %}
@@ -97,6 +99,15 @@ provides an integer or string.
             block.querySelector('.error-title').textContent = data.title;
             block.querySelector('.error-description').textContent = data.message;
 
+            var nav = document.getElementById('error-actions');
+            if (nav) {
+                nav.setAttribute('aria-label', data.nav_label);
+                nav.setAttribute('lang', matched);
+                nav.setAttribute('dir', data.direction);
+            }
+            var reloadBtn = document.getElementById('error-reload-btn');
+            if (reloadBtn) { reloadBtn.textContent = data.reload_label; }
+
             var homeBtn = document.getElementById('error-home-btn');
             if (homeBtn) {
                 homeBtn.href = data.home_url;
@@ -118,9 +129,9 @@ provides an integer or string.
     - Server Errors (500, 503) or page.show_reload: Reload CTA is primary because error may be transient.
     - Client Errors (404, 403): Home navigation CTA is primary since reload will not resolve missing resource.
     {%- endcomment -%}
-    <nav class="error-actions" aria-label="Error page navigation">
+    <nav class="error-actions" id="error-actions" aria-label="{{ default_locale.ui.error_nav_label | default: "Error page navigation" | escape }}">
         {% if code_str == "500" or code_str == "503" or page.show_reload == true %}
-        <button type="button" class="error-btn primary" onclick="window.location.reload();">
+        <button type="button" id="error-reload-btn" class="error-btn primary" onclick="window.location.reload();">
             {{ default_locale.ui.reload_page | default: "Reload Page" | escape }}
         </button>
         {% endif %}
