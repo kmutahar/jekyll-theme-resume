@@ -84,12 +84,32 @@ class ResumePagesGeneratorTest < Minitest::Test
 
   def test_seo_title_and_description_come_from_each_language
     site = build_site({ "en" => { "url" => "/en/cv/", "name" => "Jane", "resume_title" => "Engineer", "address" => "Oslo" },
-                        "ar" => { "url" => "/ar/cv/", "name" => "جين", "resume_title" => "مهندسة" } })
+                        "ar" => { "url" => "/ar/cv/", "name" => "جين", "resume_title" => "مهندسة" } },
+                      { "display_header_contact_info" => true })
 
     assert_equal "Jane - Engineer", page(site, "resume", "en").data["title"]
     assert_equal "Engineer, Oslo", page(site, "profile", "en").data["description"]
     assert_equal "جين - مهندسة", page(site, "resume", "ar").data["title"]
     assert_equal "مهندسة", page(site, "resume", "ar").data["description"]
+  end
+
+  def test_seo_description_omits_address_when_contact_details_are_private
+    languages = { "en" => { "url" => "/en/cv/", "resume_title" => "Engineer", "address" => "Oslo" } }
+    hidden = [{},
+              { "display_header_contact_info" => false },
+              { "display_header_contact_info" => true,
+                "json_resume" => { "privacy" => { "export_contact_info" => false } } }]
+
+    hidden.each do |config|
+      assert_equal "Engineer", page(build_site(languages, config), "resume", "en").data["description"], config.inspect
+    end
+  end
+
+  def test_seo_tolerates_a_non_hash_json_resume_setting
+    languages = { "en" => { "url" => "/en/cv/", "resume_title" => "Engineer", "address" => "Oslo" } }
+    site = build_site(languages, { "display_header_contact_info" => true, "json_resume" => false })
+
+    assert_equal "Engineer, Oslo", page(site, "resume", "en").data["description"]
   end
 
   def test_seo_keeps_page_authored_title

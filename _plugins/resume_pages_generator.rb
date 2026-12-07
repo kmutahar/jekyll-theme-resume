@@ -43,7 +43,10 @@ module JekyllThemeResume
 
     # {% seo %} reads page.title/page.description, which fall back to the one site-wide pair.
     # Fill them per language (name - resume_title; resume_title, address) unless the page sets its own.
+    # The address is personal data: it is added only when the CV shows it and exports may carry it.
     def localize_seo(site, languages)
+      show_address = public_address?(site.config)
+
       site.pages.each do |page|
         next unless CV_LAYOUTS.include?(page.data["layout"])
 
@@ -52,9 +55,16 @@ module JekyllThemeResume
 
         title = [cfg["name"], cfg["resume_title"]].map(&:to_s).reject(&:empty?).join(" - ")
         page.data["title"] ||= title unless title.empty?
-        description = [cfg["resume_title"], cfg["address"]].map(&:to_s).reject(&:empty?).join(", ")
+        description = [cfg["resume_title"], (cfg["address"] if show_address)].map(&:to_s).reject(&:empty?).join(", ")
         page.data["description"] ||= description unless description.empty?
       end
+    end
+
+    def public_address?(config)
+      export = config["json_resume"]
+      privacy = export["privacy"] if export.is_a?(Hash)
+      config["display_header_contact_info"] == true &&
+        !(privacy.is_a?(Hash) && privacy["export_contact_info"] == false)
     end
 
     def synthesize_or_warn(site, layout, lang, permalink, lang_cfg)
