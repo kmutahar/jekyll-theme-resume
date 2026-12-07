@@ -82,3 +82,4 @@ A line-by-line review added rendered-HTML, validator-rule, generator and packagi
 | Error-page navigation label and reload button follow the visitor's language | The landmark label was hard-coded English and the reload button kept the default language | `ui.error_nav_label` in all six locales |
 | `check-data-keys` fails on a missing or unreadable config | It fell back to another config, or none, without saying so | Same rule as `validate-resume` |
 | `bin/verify` excluded from the gem | A repository-only script shipped to consumers | `test/test_packaging.rb` lists it |
+| Color token aliases are read by their styles; `--toggle-btn-bg` removed | Nine documented tokens did nothing when overridden | Delete-Zone #17; `test_every_color_token_is_read_by_a_style` |

@@ -31,6 +31,13 @@ class PackagingTest < Minitest::Test
 
   # --- Gem contents ----------------------------------------------------------------------------
 
+  def test_every_color_token_is_read_by_a_style
+    sass = Dir[File.join(__dir__, "..", "_sass", "*.scss")].map { |f| File.read(f, encoding: "UTF-8") }.join
+    unread = sass.scan(/^\s*(--[\w-]+):/).flatten.uniq.reject { |token| sass.match?(/var\(#{token}[,)]/) }
+
+    assert_empty unread, "declared but never read, so overriding them does nothing"
+  end
+
   def test_gem_ships_theme_runtime_files
     files = spec.files
     LOCALES.each { |lang| assert_includes files, "_data/locales/#{lang}.yml" }

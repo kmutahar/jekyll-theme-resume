@@ -31,7 +31,7 @@ body {
 }
 
 .about {
-  color: var(--text-light, #646464);
+  color: var(--about-color, var(--text-light, #646464));
   font-size: 87.5%;
   padding-bottom: 14px;
   line-height: .6cm;

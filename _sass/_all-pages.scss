@@ -26,7 +26,7 @@
 
   &:hover,
   &:focus {
-    color: var(--accent-hover, #307EA9);
+    color: var(--social-hover-color, var(--accent-hover, #307EA9));
     text-decoration: none !important;
   }
 }
@@ -67,7 +67,7 @@
 .social-links a:focus svg,
 .page-footer a:hover svg,
 .page-footer a:focus svg {
-  fill: var(--icon-fill-dark, #000);
+  fill: var(--icon-hover-fill, var(--icon-fill-dark, #000));
 
   path {
     fill: inherit;
@@ -80,7 +80,7 @@
 // Scoped 20px sizing for inline contact details (email, phone, location) in resume headers.
 .header-contact-info>p>svg {
   width: 20px;
-  fill: var(--icon-fill-dark, #000);
+  fill: var(--header-icon-fill, var(--icon-fill-dark, #000));
   vertical-align: middle;
 }
 
@@ -90,7 +90,7 @@
 
   svg {
     width: 20px;
-    fill: var(--icon-fill-dark, #000);
+    fill: var(--header-icon-fill, var(--icon-fill-dark, #000));
     vertical-align: middle;
   }
 }
@@ -108,11 +108,11 @@ footer,
   .copyright {
     margin: 0;
     font-size: .875rem;
-    color: var(--text-muted, #999);
+    color: var(--footer-text-color, var(--text-muted, #999));
 
     >a {
       font-weight: 700;
-      color: var(--link-color, #333);
+      color: var(--footer-link-color, var(--link-color, #333));
     }
   }
 }
@@ -161,7 +161,7 @@ footer,
     transition: color 0.2s ease;
 
     &:hover {
-      color: var(--accent-hover, #307EA9);
+      color: var(--accent-hover-color, var(--accent-hover, #307EA9));
     }
   }
 

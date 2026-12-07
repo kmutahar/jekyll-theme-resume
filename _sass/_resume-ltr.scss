@@ -243,7 +243,7 @@ body {
 
       &:hover {
         border-bottom: none;
-        color: var(--link-hover, #9c9c9c);
+        color: var(--link-hover-color, var(--link-hover, #9c9c9c));
       }
     }
   }

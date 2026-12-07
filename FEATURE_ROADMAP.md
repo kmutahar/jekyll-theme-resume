@@ -58,6 +58,7 @@ In accordance with Living Docs Governance, this Delete-Zone catalogs files, patt
 | 14 | `!= blank` presence checks in Liquid (and `!= empty` on possibly-nil values) | **Forbidden** | Liquid's `blank` literal calls `blank?`, which plain Ruby strings and `nil` do not define, so `x != blank` is always true and printed stray `•` separators for missing fields; `nil != empty` is true for the same reason. | `x.size > 0` for text, plain `x` for dates. Guarded by `test/test_rendered_site.rb`. | Never. |
 | 15 | `localStorage['preferred-lang']` write in `_layouts/resume.html` | **Removed** | Nothing read it; its comment wrongly claimed `error.html` did. Error pages pick the language from the URL. | URL-prefix detection in `_layouts/error.html` (baseurl-aware). | Only with a reader that is designed and tested. |
 | 16 | Unused locale keys `error_pages.return_link`, `error_pages.search_*` | **Removed** | No template read them. | Feature 4.8 adds its own search strings when implemented. `test/test_packaging.rb` fails on any unread locale key. | When a template reads them. |
+| 17 | `--toggle-btn-bg` CSS token | **Removed** | No rule read it, and its `transparent` value did not match the button's `--bg-color` background. | `--bg-color` styles the toggle background. `test/test_packaging.rb` fails on any unread color token. | When a rule reads it. |
 
 
 ## 2. Planned Implementation Briefs
