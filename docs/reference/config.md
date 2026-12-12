@@ -14,7 +14,7 @@ Per-language settings (name, title, address, data path, URL) live under `languag
 |---|---|---|---|
 | `theme` | String | | **Required.** `jekyll-theme-resume`. |
 | `title` | String | `""` | **Required.** Site title for SEO tags, avatar link title, and footers. |
-| `description` | String | `""` | Site summary emitted by `{% seo %}`. |
+| `description` | String | `""` | Site summary emitted by `{% seo %}`. CV and profile pages use `resume_title` and, when contact details are public, `address` instead (see [Languages](#3-languages)). |
 | `url` | String | `""` | **Required.** Protocol and domain (e.g., `https://example.com`). Used for absolute hreflang URLs. |
 | `baseurl` | String | `""` | Subdirectory path if the site is not served from the domain root. |
 | `timezone` | String | unset (system time zone; the sample sets `UTC`) | Timezone for date rendering (e.g., `America/New_York`, `Asia/Riyadh`). Jekyll core key. |
@@ -34,7 +34,7 @@ The theme ships a favicon suite under `assets/favicon/resume/`. Override any ass
 | `favicon_32` | String | `"assets/favicon/resume/favicon-32x32.png"` | 32x32 browser favicon. |
 | `favicon_16` | String | `"assets/favicon/resume/favicon-16x16.png"` | 16x16 browser favicon. |
 
-All favicon paths pass through `relative_url` in [`_includes/shared-head.html`](../../_includes/shared-head.html), so they work under a `baseurl`.
+All favicon paths pass through `relative_url` in [`_includes/shared-head.html`](../../_includes/shared-head.html), so they work under a `baseurl`. The web app manifest path (`assets/favicon/resume/site.webmanifest`) is fixed; there is no setting for it.
 
 ---
 
@@ -42,21 +42,21 @@ All favicon paths pass through `relative_url` in [`_includes/shared-head.html`](
 
 One entry per language, keyed by language code. The same code names the page's `lang`, the locale file `_data/locales/<code>.yml`, and (usually) the data folder.
 
-| Setting | Type | Description |
-|---|---|---|
-| `languages.<lang>.data_path` | String | **Required.** Data folder under `_data/`. Dot paths select nested folders (`"2025-06.v1"` reads `_data/2025-06/v1/`); `""` reads `_data/` itself. |
-| `languages.<lang>.url` | String | CV permalink used by page generation, profile CV buttons, the language switcher fallback, and error Home buttons when no profile page exists. |
-| `languages.<lang>.about` | String | Profile-page bio; accepts Markdown, HTML, or plain text. |
-| `languages.<lang>.name_html` | String | Optional profile-page name markup. Without it the final space-separated word in `name` is bolded. Keep `name` plain text for other uses. |
-| `languages.<lang>.header_intro` | Boolean | `true` renders `intro` from this language's `header.yml` below the header. |
-| `languages.<lang>.name` | String | Full name shown in the resume header. |
-| `languages.<lang>.resume_title` | String | Job title shown under the name. |
-| `languages.<lang>.address` | String | Location shown in the contact row and in Schema.org microdata. |
-| `languages.<lang>.avatar_alt` | String | Avatar alt text. Falls back to `name`, then the locale's `ui.photo_alt`. |
-| `languages.<lang>.postal_code`, `city`, `country_code`, `region` | String | Optional. Exported as `basics.location.postalCode`, `city`, `countryCode`, and `region` in the JSON Resume file; not shown on the page. An invalid `country_code` is omitted with a warning. |
-| `languages.<lang>.auto_generate_pages` | Boolean | Per-language override of `resume_auto_generate_pages` below. Set `false` to require a hand-authored page for just this language even when auto-generation is on globally, or `true` to auto-generate just this language even when it's off globally. |
-| `default_lang` | String | Language used when a page has no `lang`, for the hreflang `x-default` link, and for error page button labels. Default `en`. |
-| `resume_auto_generate_pages` | Boolean | Default `true`. When a `languages.<lang>` entry has no hand-authored CV (`layout: resume`) or profile (`layout: profile`) page, the theme synthesizes one automatically at `languages.<lang>.url` (CV) and `/` for `default_lang` or `/<lang>/` for any other language (profile), each carrying `t_id: resume` / `t_id: profile` so hreflang and the language switcher match them like any hand-authored page. A hand-authored page for a given `layout`+`lang` always wins over auto-generation. Set `false` to require every language to have its own hand-authored page; a language left without a page (auto-generation off and no hand-authored file) logs a build warning instead of failing silently. |
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| `languages.<lang>.data_path` | String | none | **Required.** Data folder under `_data/`. Dot paths select nested folders (`"2025-06.v1"` reads `_data/2025-06/v1/`); `""` reads `_data/` itself. |
+| `languages.<lang>.url` | String | unset | CV permalink used by page generation, profile CV buttons, the language switcher fallback, and error Home buttons when no profile page exists. |
+| `languages.<lang>.about` | String | unset | Profile-page bio; accepts Markdown, HTML, or plain text. |
+| `languages.<lang>.name_html` | String | unset | Optional profile-page name markup. Without it the final space-separated word in `name` is bolded. Keep `name` plain text for other uses. |
+| `languages.<lang>.header_intro` | Boolean | unset (hidden) | `true` renders `intro` from this language's `header.yml` below the header. |
+| `languages.<lang>.name` | String | unset | Full name shown in the resume header. Also forms the CV and profile page `<title>` with `resume_title`. |
+| `languages.<lang>.resume_title` | String | unset | Job title shown under the name. Also part of the page title and meta description. |
+| `languages.<lang>.address` | String | unset | Location shown in the contact row and in Schema.org microdata when `display_header_contact_info: true`. Added to the CV and profile pages' meta description (`resume_title, address`) only when `display_header_contact_info: true` and `json_resume.privacy.export_contact_info` is not `false`. A page that sets its own `description` keeps it. |
+| `languages.<lang>.avatar_alt` | String | `name` | Avatar alt text. Falls back to `name`, then the locale's `ui.photo_alt`. |
+| `languages.<lang>.postal_code`, `city`, `country_code`, `region` | String | unset | Optional. Exported as `basics.location.postalCode`, `city`, `countryCode`, and `region` in the JSON Resume file; not shown on the page. `country_code` must be an uppercase ISO 3166-1 alpha-2 code (`GB`, not `gb`); any other value is omitted with a warning. |
+| `languages.<lang>.auto_generate_pages` | Boolean | inherits | Per-language override of `resume_auto_generate_pages` below. Set `false` to require a hand-authored page for just this language even when auto-generation is on globally, or `true` to auto-generate just this language even when it's off globally. |
+| `default_lang` | String | `en` | Sets the language used when a page has no `lang`; the profile page served at `/`; the source of the root `/resume.json` and the `llms.txt` header; the hreflang `x-default` link; error page text; and the fallback locale for a language with no locale file. |
+| `resume_auto_generate_pages` | Boolean | `true` | When a `languages.<lang>` entry has no hand-authored CV (`layout: resume`) or profile (`layout: profile`) page, the theme synthesizes one automatically at `languages.<lang>.url` (CV) and `/` for `default_lang` or `/<lang>/` for any other language (profile), each carrying `t_id: resume` / `t_id: profile` so hreflang and the language switcher match them like any hand-authored page. A hand-authored page for a given `layout`+`lang` always wins over auto-generation. Set `false` to require every language to have its own hand-authored page; a language left without a page (auto-generation off and no hand-authored file) logs a build warning instead of failing silently. |
 
 ```yaml
 languages:
@@ -92,7 +92,7 @@ Adding a language beyond the six shipped ones: [Add a language](../how-to/add-a-
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| `resume_avatar` | Boolean | unset (hidden) | `true` shows the avatar in the resume header. Must be a Boolean. |
+| `resume_avatar` | Boolean | unset (hidden) | `true` shows the avatar in the resume header and on the profile page. Must be a Boolean. |
 | `avatar_url` | String | `"/assets/images/Profile-min.jpg"` | Local path (passed through `relative_url`) or external URL (anything containing a scheme, used as-is). Only `http`/`https` schemes are allowed: `javascript:`, `data:`, `file:` and others are a validator error and the avatar is not rendered. The theme does not ship the default file: supply it or set `avatar_url`. |
 | `avatar_link` | String / Boolean | `"/"` | Link destination: a relative path or `http`/`https`/`mailto`/`tel` URL. `false`, or a disallowed scheme, renders a plain `<img>`. |
 | `avatar_link_target` | String | `"_self"` | Link `target` attribute. |
@@ -112,10 +112,10 @@ Language-neutral contact details. The address is per language (`languages.<lang>
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| `contact_info.email` | String | `""` | Shown in the contact row and used by the contact button when `resume_looking_for_work: true`. |
+| `contact_info.email` | String | `""` | Shown in the contact row and used by the contact button when `resume_looking_for_work: true`. The profile page also links it whenever `social_links` is set without an `email` key, ignoring `display_header_contact_info` and `enable_live`. |
 | `contact_info.phone` | String | `""` | Primary phone number. |
 | `contact_info.dob` | Date | unset | Date of birth (`YYYY-MM-DD`), formatted with the locale's month names. |
-| `contact_info.email_live` | String | `""` | Replaces `email` when `enable_live: true`. |
+| `contact_info.email_live` | String | `""` | Replaces `email` when `enable_live: true`, except on the profile page. |
 | `contact_info.phone_live` | String | `""` | Replaces `phone` when `enable_live: true`. |
 
 ```yaml
@@ -168,7 +168,7 @@ social_links:
 | `display_header_contact_info` | Boolean | unset (hidden) | `true` shows the phone, email, address, and date-of-birth row in the header. |
 | `resume_looking_for_work` | Boolean / omitted | omitted | `true`: contact button; `false`: "not looking" pill; omitted: nothing. |
 | `enable_summary` | Boolean | `false` | Show `summary` fields under roles and courses, and project `description`s. |
-| `enable_live` | Boolean | unset | `true` uses `phone_live` and `email_live` instead of `phone` and `email`. An explicit `false` also adds the print-only footer with the page's canonical URL (omitting the key does not). |
+| `enable_live` | Boolean | unset | `true` uses `phone_live` and `email_live` instead of `phone` and `email` (the profile page keeps `email`). An explicit `false` also adds the print-only footer with the page's canonical URL (omitting the key does not). |
 | `resume_print_social_links` | Boolean | unset (hidden) | `true` prints the text list of social links on paper and PDF. |
 
 The header intro toggle is per language: `languages.<lang>.header_intro` (section 3).
@@ -186,7 +186,7 @@ resume_print_social_links: true
 
 ### 8. Resume Sections Toggle & Order
 
-[`_includes/resume-section.html`](../../_includes/resume-section.html) renders one section per entry in `resume_section_order`, for every language. A section branch renders when its `resume_section.<name>` flag is truthy; use YAML booleans. Missing or empty data can leave a section heading without items. Section headings come from the locale's `ui.section_titles`.
+[`_includes/resume-section.html`](../../_includes/resume-section.html) renders one section per entry in `resume_section_order`, for every language. A section branch renders when its `resume_section.<name>` flag is truthy; use YAML booleans. Missing or empty data can leave a section heading without items. Section headings come from the locale's `ui.section_titles`. Neither `resume_section` nor `resume_section_order` has a default: with either unset, no sections render.
 
 ```yaml
 resume_section:
@@ -200,7 +200,7 @@ resume_section:
   skills: true
   recognitions: false    # plural only; the singular `recognition` key was removed in v1.0.0
   languages: false
-  lang_header: true      # compact language list in the header (needs display_header_contact_info: true); suppresses the full languages section
+  lang_header: true      # compact language list in the header (needs display_header_contact_info: true); suppresses the full languages section even when the contact row is off
   interests: false
   linkedin_header: true  # icon + short `social_links.linkedin` URL in the header contact row (needs display_header_contact_info: true)
   links: false
@@ -231,7 +231,7 @@ resume_section_order:
 | Setting | Type | Default | Description |
 |---|---|---|---|
 | `dark_mode` | String / Boolean | `"auto"` | `"auto"`: CSS-only `prefers-color-scheme`, no toggle. `"enabled"` or `true`: floating toggle with `localStorage` persistence. `false`, or any other value such as `"disabled"`: no toggle. |
-| `resume_theme` | String | `"default"` | Added as a `theme-<value>` body class. `no-custom-fonts` also stops web font loading (same effect as `disable_google_fonts: true`). |
+| `resume_theme` | String | unset | Added as a `theme-<value>` body class (`theme-` when unset). `no-custom-fonts` also stops web font loading (same effect as `disable_google_fonts: true`). |
 | `disable_google_fonts` | Boolean | `false` | `true` stops the resume layout from loading any locale `font_url` or the default Lora and Open Sans stylesheet. Supply the font yourself, or set `font_family` to a system font in a site locale override. |
 
 Page front matter `dark_mode: false` / `true` controls the toggle on one page. These settings do not disable the system-preference CSS or the stored-preference script; `false` hides the button rather than forcing a light palette.
@@ -244,10 +244,12 @@ Per-language fonts (`font_url`, `font_family`) are locale settings, not `_config
 
 Configure at most one provider.
 
-| Setting | Type | Description |
-|---|---|---|
-| `analytics.gtm` | String | Google Tag Manager container ID (`"GTM-XXXXXXX"`). Injects the `<head>` script and the `<body>` `<noscript>` iframe. |
-| `analytics.gtag` | String | Google Analytics 4 Measurement ID (`"G-XXXXXXXXXX"`). Injects async `gtag.js`. |
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| `analytics.gtm` | String | unset | Google Tag Manager container ID (`"GTM-XXXXXXX"`). Injects the `<head>` script and the `<body>` `<noscript>` iframe. |
+| `analytics.gtag` | String | unset | Google Analytics 4 Measurement ID (`"G-XXXXXXXXXX"`). Injects async `gtag.js`. |
+
+If both are set, only `gtm` is injected. The validator reports an error unless `gtm` matches `GTM-[A-Z0-9]+` and `gtag` contains only letters, digits, and hyphens; an invalid ID is still injected into the page.
 
 ```yaml
 analytics:
@@ -315,7 +317,7 @@ Exports are on by default. Every key is optional.
 |---|---|---|---|
 | `json_resume.enabled` | Boolean | `true` | `false` disables all exports. |
 | `json_resume.root_export` | Boolean | `true` | `false` disables only the root `/resume.json` copy. |
-| `json_resume.languages` | Array | `[]` | Missing or empty means every key in `site.languages`. A nonempty list is an allowlist; unknown languages are warned about and ignored. A malformed non-array value skips generation. Language codes may contain letters, digits, and internal hyphens or underscores; route separators and traversal characters are rejected. |
+| `json_resume.languages` | Array | `[]` | Missing or empty means every key in `site.languages`. A nonempty list is an allowlist; unknown languages are warned about and ignored. A malformed non-array value skips generation. Language codes may contain letters, digits, hyphens, and underscores; route separators and traversal characters are rejected. |
 | `json_resume.privacy.export_contact_info` | Boolean | `true` | `false` omits email, phone, location and the WhatsApp profile from the export. With `true`, phone and location are exported only if `display_header_contact_info: true`, and email only if that or `resume_looking_for_work` is `true`. |
 | `social_usernames.<network>` | String | unset | Optional profile username. `social_links` values remain URL strings. |
 
@@ -372,7 +374,7 @@ Off by default.
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| `ats_export.enabled` | Boolean | `false` | `true` publishes `/exports/<lang>/resume.txt` and `/exports/<lang>/resume.md` for every language: uppercase (txt) or `##` (md) section titles from `locale.ui.section_titles`, in `resume_section_order`, with dates on a tab-indented line (txt). |
+| `ats_export.enabled` | Boolean | `false` | `true` publishes `/exports/<lang>/resume.txt` and `/exports/<lang>/resume.md` for every language: uppercase (txt) or `##` (md) section titles from `locale.ui.section_titles`, in `resume_section_order`, with dates on a tab-indented line (txt). Courses, associations, and links are not included. The header shows city, region, and country code, never `address`. |
 
 Built from the JSON Resume export, so it follows `json_resume.privacy`, contains no HTML, and uses UTF-8 with LF line endings. Languages whose export fails validation are skipped; an existing file at the same path is kept.
 
@@ -383,47 +385,19 @@ ats_export:
 
 ### 14. Content Security Policy
 
-The theme ships no CSP header (static sites set headers at the host). It does emit inline code, so a strict `script-src` needs a hash for each inline script, or `'unsafe-inline'`.
+The theme ships no CSP header (static sites set headers at the host). It does emit inline code; under a strict `script-src`, each inline script needs a hash or `'unsafe-inline'`.
 
 | Inline code | Where | Directive that governs it |
 |---|---|---|
 | Anti-FOUC theme detector (reads `localStorage`, sets `data-theme`) | `<head>`, every page (`shared-head.html`) | `script-src` |
 | Dark-mode toggle handler | `dark-mode-toggle.html`, when the toggle is enabled | `script-src` |
-| Error-page language detection | `404`/`403`/`500`/`503` pages (`error.html`) | `script-src` |
+| Error-page language detection | `404`/`403`/`500` pages, and a `503` page only if you author one (`error.html`) | `script-src` |
 | Google Tag Manager or `gtag` snippet | `analytics-head.html`, when `analytics.gtm` / `analytics.gtag` is set | `script-src`, plus `connect-src`/`img-src`/`frame-src` for Google hosts |
 | JSON-LD block (`<script type="application/ld+json">`, `json-ld-resume.html`) | `<head>` of CV pages | None. It is a data block that browsers never run, so `script-src` does not govern it and it needs no hash |
 | Locale font and line-height variables | `<style>` in `resume.html` | `style-src` |
-| `onclick="window.location.reload();"` on the error-page Reload button | 500/503 error pages | `script-src-attr` |
-| Some `style="..."` attributes (project and association titles, GTM `<noscript>` iframe) | resume sections, `analytics-body.html` | `style-src-attr` |
+| `onclick="window.location.reload();"` on the error-page Reload button | 500 error page, and any error page with `code: 503` or `show_reload: true` | `script-src-attr` |
+| Some `style="..."` attributes (header contact links, project and association titles and printed URLs, print footer link, phone and postcard icons, GTM `<noscript>` iframe) | `resume.html`, resume sections, SVG icons, `analytics-body.html` | `style-src-attr` |
 
 The language switcher is plain links and needs no script. `<script type="application/json">` blocks are data, not executed, and are not covered by CSP.
 
-Starting point without analytics (hashes come from the command below):
-
-```text
-Content-Security-Policy:
-  default-src 'self';
-  script-src 'self' 'sha256-...' 'sha256-...';
-  style-src 'self' 'sha256-...';
-  style-src-attr 'unsafe-inline';
-  script-src-attr 'none';
-  img-src 'self' https: data:;
-  object-src 'none'; base-uri 'self'; frame-ancestors 'self'
-```
-
-- `script-src-attr 'none'` blocks the error-page Reload `onclick`; allow it with `'unsafe-hashes' 'sha256-<hash of window.location.reload();>'` if you keep that button.
-- `style-src-attr 'unsafe-inline'` covers the few inline `style` attributes; removing it needs those attributes moved into CSS.
-- With analytics, add the Google hosts you use (for GA4: `https://www.googletagmanager.com` in `script-src`, `https://*.google-analytics.com` in `connect-src`). Tag Manager can load arbitrary tags, which a strict policy cannot control.
-- A hash changes whenever the inline code changes: the theme's scripts change on upgrade, and the analytics snippet changes with your ID. Regenerate after each upgrade or config change.
-
-Generate the hashes from a built site (run in the site root after `jekyll build`; Ruby only, no extra gems):
-
-```bash
-ruby -rdigest -rbase64 -e '
-  tags = Dir["_site/**/*.html"].flat_map do |f|
-    File.read(f).scan(%r{<(script|style)(?![^>]*\s(?:src|type="application/json"))[^>]*>(.*?)</\1>}m)
-  end
-  tags.uniq.each { |tag, body| puts "#{tag == "script" ? "script-src" : "style-src"} \x27sha256-#{Base64.strict_encode64(Digest::SHA256.digest(body))}\x27" }'
-```
-
-Each output line names the directive to add the hash to. Hashes cover the exact bytes between the tags, whitespace included, so serve the files unminified-after-hash or hash the final output.
+A sample policy and the steps to hash the inline code: [Set a Content Security Policy](../how-to/set-a-content-security-policy.md).

@@ -17,10 +17,18 @@ Findings are **errors** or **warnings**. Errors make the CLI exit 1; warnings do
 | A configured language has no data folder | Error |
 | A `languages.<lang>` entry has no `data_path` | Error |
 | An explicit `--config` file does not exist | Error |
+| A language key with characters other than letters, digits, `-` and `_` | Error |
+| A locale file that is not a Hash | Error |
+| YAML aliases or custom classes in a data, locale, or config file | Error |
+| `avatar_url`, `avatar_link` or `social_links.*` with a disallowed URL scheme | Error |
+| `analytics.gtm` not shaped like `GTM-XXXX`, or `analytics.gtag` with characters other than letters, digits and `-` | Error |
+| An education `awards` value that is not a list of `- award: text` items | Error |
 | Required fields per section, date formats, inverted date ranges, URLs that do not parse or do not start with `http://` or `https://` | Error (see [catalog](#6-validation-rules-catalog-by-section)) |
 | A section file exists in one language folder and not another (file parity) | Warning |
 | A language's effective locale is missing keys the reference locale has (locale parity) | Warning |
 | Missing or non-boolean `active` flag, brief or missing header intro, skill `level` outside 1 to 5 | Warning |
+| Optional export lists (`highlights`, `keywords`, `roles`, education `courses`) that are not lists of strings; a non-string skill `level_label` | Warning |
+| An empty data file, a language folder with no YAML files, or no language folders at all | Warning |
 
 Entries with `active: false` skip schema checks after the `active` flag check.
 
@@ -120,7 +128,7 @@ The rules are identical for every language. Required fields must use the canonic
 | `courses.yml` | `name` (`title`, `course`) | `startdate`, `enddate`, date order, `credential_url` |
 | `volunteering.yml` | `company` (`organization`), `position` (`role`) | `startdate`, `enddate` (date or "present"), date order, `url` |
 | `projects.yml` | `project` (`title`, `name`) | `url`, `startdate`, `enddate` (date or "present"), date order |
-| `skills.yml` | `skill` (`category`, `name`) | `level` is an integer 1 to 5 (warning) |
+| `skills.yml` | `skill` (`category`, `name`) | `level`, converted to an integer, is 1 to 5 (warning; `3.7` passes) |
 | `recognitions.yml` | `award` (`title`, `recognition`) | `date` (ISO) |
 | `associations.yml` | `organization` (`company`, `name`) | `url` |
 | `languages.yml` | `language` (`name`) | |
@@ -157,7 +165,7 @@ This repository's workflows are listed in [testing-suites.md](testing-suites.md#
 
 ## 10. Built-HTML Proofing & Static Analysis
 
-Commands are in [Validate resume data in CI](../how-to/proof-built-html.md); proofing semantics are in [testing-suites.md](testing-suites.md#built-html-proofing-semantics).
+Proofing commands are in [Proof the built HTML](../how-to/proof-built-html.md); proofing semantics are in [testing-suites.md](testing-suites.md#built-html-proofing-semantics). `bundle exec rake rubocop` ([Add a test](../how-to/add-a-test.md)) checks `lib/`, `_plugins/`, `bin/validate-resume`, `bin/check-data-keys`, `test/` and the `Rakefile`.
 
 ---
 
@@ -167,7 +175,7 @@ Why the checker exists and why it never defaults to `--fail-on-warnings`: [Resum
 
 ```bash
 ./bin/check-data-keys demo/_data                  # this repository's six-language demo (the default target)
-./bin/check-data-keys demo/_data --fail-on-warnings  # opt into strict mode yourself, once you trust your data's coverage
+./bin/check-data-keys demo/_data --fail-on-warnings  # exit 1 on warnings
 bundle exec rake check_data_keys                     # _data if _data/en exists, else demo/_data; never fails the task
 bundle exec rake "check_data_keys[path/to/_data]"
 ```
@@ -180,6 +188,8 @@ bundle exec rake "check_data_keys[path/to/_data]"
 | `-v` | `--verbose` | Accepted for compatibility; currently has no effect | off |
 | `-q` | `--quiet` | Print only when there are findings | off |
 | `-h` | `--help` | Show usage | |
+
+Exit codes: `0` for warnings or a missing data directory, `1` for the same under `-w`. A `-c` file that does not exist, or a config that cannot be read, exits `1`. Setting `NO_COLOR` turns off colored output in both CLIs.
 
 With no `DATA_DIR`, `check-data-keys` uses the first of `_data` and `demo/_data` that contains at least one language folder, else `demo/_data`. A positional `DATA_DIR` wins over `-d`.
 

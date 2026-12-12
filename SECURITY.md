@@ -8,9 +8,8 @@ The following versions of `jekyll-theme-resume` currently receive security updat
 
 | Version | Supported          | Notes                               |
 | ------- | ------------------ | ----------------------------------- |
-| 1.0.x   | :white_check_mark: | Current stable release branch.      |
-| 0.9.x   | :white_check_mark: | Maintenance & security patches.     |
-| < 0.9   | :x:                | Legacy branches; please upgrade.    |
+| 1.4.x   | :white_check_mark: | Current stable release line.        |
+| < 1.4   | :x:                | Older releases; please upgrade.     |
 
 ## Our Dependency Monitoring
 

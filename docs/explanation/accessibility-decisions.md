@@ -12,7 +12,7 @@ The theme describes its accessibility features and the checks a consuming site n
 
 Headers and footers use semantic HTML, and the resume also supplies explicit banner and contentinfo roles. The profile header sits outside its main content, so its skip link bypasses the name and bio. That is a trade-off of the layout: a keyboard user jumps past the header block, including the name and bio, to reach the content.
 
-`_sass/_base.scss` owns `.sr-only`, the skip-link styles, and the `:focus-visible` outlines, and the skip link becomes visible on focus. The language switcher (`_includes/language-switcher.html`) uses native `<details>`/`<summary>` and a labelled `<nav>`. Enter and Space toggle the disclosure. The cost of choosing the native element is that Escape and outside clicks do not automatically close it, because the theme adds no script to imitate that behavior.
+The language switcher uses a native `<details>`/`<summary>` disclosure, so it works from the keyboard with no script. The cost of choosing the native element is that Escape and outside clicks do not automatically close it, because the theme adds no script to imitate that behavior.
 
 The language switcher is fixed top-left, and the optional theme toggle top-right, in every language, and both are hidden for print. Fixed positioning keeps them in the same place across languages, but small-screen overlap and focus visibility still need browser testing.
 

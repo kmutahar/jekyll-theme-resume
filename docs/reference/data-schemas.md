@@ -10,7 +10,7 @@ UI strings, month names, and error page copy are not resume data: they live in t
 
 ## Overview & Folder Architecture
 
-Each language has one folder of the same 13 files. Why the model works this way: [data-driven model](../explanation/data-driven-model.md). Complete starter data for `en`, `ar`, `es`, `fr`, `de`, `ur` is in [`demo/_data/`](../../demo/_data).
+Each language has one folder of the same 15 files. Why the model works this way: [data-driven model](../explanation/data-driven-model.md). Complete starter data for `en`, `ar`, `es`, `fr`, `de`, `ur` is in [`demo/_data/`](../../demo/_data).
 
 ```text
 _data/
@@ -51,7 +51,7 @@ _data/
 
 Each language's `data_path` in `_config.yml` points at its folder: see [`config.md`](config.md#3-languages).
 
-The file links below name the English and Arabic demo files; every other language folder mirrors them. Examples use the canonical keys the templates render. If an entry uses only an alias the templates never read (for example `organization` instead of `company`), the validator reports it as a missing required field and names the alias it found; see [validator-cli.md](validator-cli.md#6-validation-rules-catalog-by-section). Optional fields that are absent or empty leave no stray `•` separators.
+The file links below name the English and Arabic demo files; every other language folder mirrors them. Examples use the canonical keys the templates render. If an entry uses only an alias the templates never read (for example `organization` instead of `company`), the validator reports it as a missing required field and names the alias it found (interests only warn, and header `about` is accepted without a message but never rendered); see [validator-cli.md](validator-cli.md#6-validation-rules-catalog-by-section). Optional fields that are absent or empty leave no stray `•` separators.
 
 ---
 
@@ -62,6 +62,8 @@ The file links below name the English and Arabic demo files; every other languag
 - **Files:** [`_data/en/experience.yml`](../../demo/_data/en/experience.yml) / [`_data/ar/experience.yml`](../../demo/_data/ar/experience.yml)
 - **Config Toggle:** `resume_section.experience: true`
 - **Behavior:** Roles are grouped by `company` name. Multiple positions at the same employer appear together, sorted by `startdate` (most recent first).
+
+**Required:** `company` and `position`.
 
 ```yaml
 # Standard role entry with ISO dates
@@ -85,7 +87,7 @@ The file links below name the English and Arabic demo files; every other languag
 ```
 
 **Display Format:**
-- Company name appears as a prominent section item heading.
+- Company name appears as the item heading.
 - Multiple roles at the same company are automatically grouped together.
 - Each role displays: **Position • Date Range • Location**.
 - Dates render through [`_includes/date-formatter.html`](../../_includes/date-formatter.html) with month names from the active locale: `2022-03-01` and `2022-03` become `March 2022` (`مارس 2022` in Arabic), and `2022` stays `2022`. See [Date Formats](#date-formats--iso-standards).
@@ -131,6 +133,8 @@ The file links below name the English and Arabic demo files; every other languag
 - **Files:** [`_data/en/certifications.yml`](../../demo/_data/en/certifications.yml) / [`_data/ar/certifications.yml`](../../demo/_data/ar/certifications.yml)
 - **Config Toggle:** `resume_section.certifications: true`
 
+**Required:** `name`.
+
 ```yaml
 # Example with verification credential and URL
 - name: "AWS Certified Solutions Architect &ndash; Professional"
@@ -174,6 +178,8 @@ The file links below name the English and Arabic demo files; every other languag
 - **Files:** [`_data/en/courses.yml`](../../demo/_data/en/courses.yml) / [`_data/ar/courses.yml`](../../demo/_data/ar/courses.yml)
 - **Config Toggle:** `resume_section.courses: true`
 
+**Required:** `name`.
+
 ```yaml
 - name: "Deep Learning Specialization"
   issuing_organization: "DeepLearning.AI / Coursera"
@@ -198,6 +204,8 @@ The file links below name the English and Arabic demo files; every other languag
 - **Files:** [`_data/en/volunteering.yml`](../../demo/_data/en/volunteering.yml) / [`_data/ar/volunteering.yml`](../../demo/_data/ar/volunteering.yml)
 - **Config Toggle:** `resume_section.volunteering: true`
 
+**Required:** `company` and `position`.
+
 ```yaml
 - company: "Code for Good"
   position: "Technical Mentor"
@@ -218,6 +226,8 @@ The file links below name the English and Arabic demo files; every other languag
 
 - **Files:** [`_data/en/projects.yml`](../../demo/_data/en/projects.yml) / [`_data/ar/projects.yml`](../../demo/_data/ar/projects.yml)
 - **Config Toggle:** `resume_section.projects: true`
+
+**Required:** `project`.
 
 ```yaml
 - project: "Open Source Data Pipeline"
@@ -241,10 +251,12 @@ The file links below name the English and Arabic demo files; every other languag
 - **Files:** [`_data/en/skills.yml`](../../demo/_data/en/skills.yml) / [`_data/ar/skills.yml`](../../demo/_data/ar/skills.yml)
 - **Config Toggle:** `resume_section.skills: true`
 
+**Required:** `skill`.
+
 ```yaml
 - skill: "Cloud Architecture & Infrastructure"
   active: true
-  level: 4          # optional integer from 1 to 5; other values produce a validator warning
+  level: 4          # optional, 1 to 5; validated only, not displayed or exported
   description: "Expert in AWS, GCP, Terraform, Docker, and Kubernetes. Designed and deployed multi-region high-availability infrastructure."
 
 - skill: "Product Strategy & Technical Leadership"
@@ -265,6 +277,8 @@ The file links below name the English and Arabic demo files; every other languag
 
 > [!NOTE]
 > The configuration toggle and render order key is **`recognitions`** (plural), matching the data file **`recognitions.yml`**. The singular `recognition` key was removed in v1.0.0.
+
+**Required:** `award`.
 
 ```yaml
 - award: "Innovator of the Year"
@@ -292,6 +306,8 @@ The file links below name the English and Arabic demo files; every other languag
 - **Files:** [`_data/en/associations.yml`](../../demo/_data/en/associations.yml) / [`_data/ar/associations.yml`](../../demo/_data/ar/associations.yml)
 - **Config Toggle:** `resume_section.associations: true`
 
+**Required:** `organization`.
+
 ```yaml
 - organization: "Association for Computing Machinery (ACM)"
   role: "Senior Member"
@@ -304,7 +320,7 @@ The file links below name the English and Arabic demo files; every other languag
 **Display Format:**
 - Organization name appears as a heading (clickable link if `url` is provided).
 - Second line displays: **Role • Year**.
-- Summary paragraph describes candidate involvement and leadership.
+- Summary paragraph appears below.
 - In print mode, the destination URL is echoed in parentheses.
 
 ---
@@ -315,6 +331,8 @@ The file links below name the English and Arabic demo files; every other languag
 - **Config Toggles:**
   - `resume_section.lang_header: true`: Renders a one-line language summary in the header contact block (requires `display_header_contact_info: true`); this replaces the standalone section.
   - `resume_section.languages: true`: Renders a standalone two-column table section.
+
+**Required:** `language`.
 
 ```yaml
 - language: "English"
@@ -344,6 +362,8 @@ The file links below name the English and Arabic demo files; every other languag
 - **Files:** [`_data/en/links.yml`](../../demo/_data/en/links.yml) / [`_data/ar/links.yml`](../../demo/_data/ar/links.yml)
 - **Config Toggle:** `resume_section.links: true`
 
+**Required:** `description` and `url`.
+
 ```yaml
 - description: "Technical Blog & Architecture Articles"
   url: "https://blog.yourdomain.com"
@@ -355,7 +375,7 @@ The file links below name the English and Arabic demo files; every other languag
 ```
 
 **Display Format:**
-- Clean bulleted list of clickable text links.
+- Bulleted list of text links.
 - External URLs are echoed in parentheses during print and PDF rendering.
 
 ---
@@ -364,6 +384,8 @@ The file links below name the English and Arabic demo files; every other languag
 
 - **Files:** [`_data/en/interests.yml`](../../demo/_data/en/interests.yml) / [`_data/ar/interests.yml`](../../demo/_data/ar/interests.yml)
 - **Config Toggle:** `resume_section.interests: true`
+
+**Required:** `description` (a missing one is a warning, not an error).
 
 ```yaml
 - description: "Distributed systems research and open-source software"
@@ -416,7 +438,7 @@ The file links below name the English and Arabic demo files; every other languag
 
 **Display Format:** a `<blockquote>` with the reference text and a `<cite>` naming the referee.
 
-**Privacy:** references are rendered on the page and exported to `resume.json` exactly as written. Publish only what the referee agreed to make public; set `active: false` to hold an entry back.
+**Privacy:** references are rendered on the page and exported to `resume.json` without redaction (HTML tags are stripped and entities decoded). Publish only what the referee agreed to make public; set `active: false` to hold an entry back.
 
 ---
 
@@ -440,7 +462,7 @@ intro: >-
 ```
 
 **Display Format:**
-- Appears as a prominent narrative paragraph immediately below candidate name, title, contact row, and social links in the resume header.
+- Appears as a paragraph below candidate name, title, contact row, and social links in the resume header.
 - Only displays when `languages.<lang>.header_intro: true` is set for that language in `_config.yml`.
 - Fully supports basic HTML inline formatting (e.g., `<strong>`, `<em>`).
 
@@ -452,21 +474,21 @@ Error page text is not resume data. The `error_pages` schema is in [`locale-keys
 
 ---
 
-## General Guidelines
+## Formats and flags
 
 ### Date Formats & ISO Standards
 
-1. **Structured Dates (`startdate`, `enddate`, `issue_date`, `expiration`, recognition `date`):**
+1. **Structured Dates (`startdate`, `enddate`, `issue_date`, `expiration`, `release_date`, recognition `date`):**
    - Use ISO format: `YYYY-MM-DD`, `YYYY-MM`, or `YYYY`. Quoted and unquoted values both work.
    - Every language formats dates through [`_includes/date-formatter.html`](../../_includes/date-formatter.html), using the `months` list in `_data/locales/<lang>.yml`:
 
-     | Value | Default style (`<month> <year>`) | `MDY` style (certifications, courses, date of birth) |
+     | Value | Default style (`<month> <year>`) | `MDY` style (certifications, courses, publications, date of birth; English order shown, other locales follow [`date_format_mdy`](locale-keys.md#locale-file-keys)) |
      |---|---|---|
      | `2024-03-15` | March 2024 | March 15, 2024 |
      | `2024-03` | March 2024 | March 2024 |
      | `2024` | 2024 | 2024 |
      | any other text | printed as written | printed as written |
-   - For ongoing positions leave `enddate` blank or use a word from the locale's `present_values` (for example `Present`); it renders as the locale's `ui.present`. Accepted words per language: [`locale-keys.md`](locale-keys.md#present-values).
+   - For ongoing positions leave `enddate` blank or use a word from the locale's `present_values` (for example `Present`); it renders as the locale's `ui.present`. Accepted words per language: [`locale-keys.md`](locale-keys.md#present-values). Courses are the exception: the validator accepts only an ISO date or no `enddate`.
 
 2. **Freeform Display Strings (`year`, `duration`):**
    - Used in education, projects, recognitions, and associations.
@@ -520,7 +542,7 @@ Existing data does not need to change. Export mapping and rules: [`json-resume-f
 - Education: `area`, `study_type`, `score`, `url`, `courses` (array of strings). Existing `startdate` and `enddate` are supported; display-oriented `year` remains.
 - Projects: `startdate`, `enddate`, `roles`, `highlights`, `keywords`. The last three are arrays of strings; existing scalar `role` works without `roles`.
 - Recognitions: an ISO `date`, independently of the display-oriented `year`.
-- Skills: textual `level_label` and an array of `keywords`. Numeric `level` retains its existing 1–5 meaning and is not converted to an invented proficiency label.
+- Skills: textual `level_label` and an array of `keywords`. Numeric `level` (1–5) is validated only: it is neither displayed nor exported.
 - Interests: `keywords` as an array of strings.
 - Per-language config: `postal_code`, `city`, `country_code`, `region`. These are exported as `basics.location` whenever `display_header_contact_info: true`, unless `json_resume.privacy.export_contact_info: false`; see [Contact fields by privacy setting](json-resume-fields.md#contact-fields-by-privacy-setting).
 

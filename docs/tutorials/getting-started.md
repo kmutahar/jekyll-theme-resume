@@ -8,10 +8,10 @@ In this tutorial you start from an empty folder and end with an English and Arab
 
 You need:
 
-- **Theme version 1.3.0 or newer.** This tutorial is written for 1.3.0.
-- **Ruby 3.3.0 or newer.** The theme's CI tests Ruby 3.3, 3.4, and 4.0.
-- **Bundler**, which installs Jekyll and the theme for you. The theme needs Jekyll `~> 4.4`, and Bundler installs it automatically.
-- **Git**, used in step 5 to download the sample resume data.
+- **Theme version 1.3.0 or newer.** This tutorial is written for 1.4.0.
+- **[Ruby](https://www.ruby-lang.org/en/documentation/installation/) 3.3.0 or newer.** The theme's CI tests Ruby 3.3, 3.4, and 4.0.
+- **[Bundler](https://bundler.io/)**, which installs Jekyll and the theme for you. The theme needs Jekyll `~> 4.4`, and Bundler installs it automatically.
+- **[Git](https://git-scm.com/downloads)**, used in step 5 to download the sample resume data.
 
 Check your tools:
 
@@ -55,6 +55,8 @@ gem "wdm", platforms: [:windows]
 
 The theme must be inside `group :jekyll_plugins`. That group loads the theme's build-time generators and validator. A plain `gem` line outside the group does not load them.
 
+**Expected result:** `ls` shows one file, `Gemfile`.
+
 ## Step 3: Install the theme
 
 ```bash
@@ -90,6 +92,7 @@ languages:
 
 default_lang: en
 
+display_header_contact_info: true   # show contact details on the CV
 contact_info:
   email: "jane.doe@example.com"
 
@@ -106,7 +109,9 @@ resume_section_order:
   - skills
 ```
 
-This file tells the theme to publish two languages. Each language reads its resume content from the folder named by `data_path`, and its CV lives at `url`. You do not create page files yourself: the theme generates each language's CV at its `url`, a profile landing page at `/` for the default language, and one at `/<lang>/` for every other language. For now, replace only the `name` and `resume_title` under each language, and the email, with your own if you want to. The name shown in the page header comes from `languages.<lang>.name`. Every other key is covered in the [Configuration reference](../reference/config.md).
+This file tells the theme to publish two languages. Each language reads its resume content from the folder named by `data_path`, and its CV lives at `url`. You do not create page files yourself: the theme generates each language's CV at its `url`, a profile landing page at `/` for the default language, and one at `/<lang>/` for every other language. Keep the sample values until the site runs, so what you see matches the steps below; you replace them in step 8. The name shown in the page header comes from `languages.<lang>.name`. Every other key is covered in the [Configuration reference](../reference/config.md).
+
+**Expected result:** `ls` shows `Gemfile`, `Gemfile.lock`, and `_config.yml`.
 
 ## Step 5: Copy the starter resume data
 
@@ -120,7 +125,7 @@ cp -r ../jekyll-theme-resume-demo/_data/en ../jekyll-theme-resume-demo/_data/ar 
 
 The clone creates a folder named `jekyll-theme-resume-demo` next to `my-resume`, not inside it. You only need it for this copy.
 
-**Expected result:** `ls _data/en` and `ls _data/ar` each list 13 YAML files, from `associations.yml` to `volunteering.yml`, including `header.yml`, which holds the intro paragraph shown under your name.
+**Expected result:** `ls _data/en` and `ls _data/ar` each list 15 YAML files, from `associations.yml` to `volunteering.yml`, including `header.yml`, which holds the intro paragraph shown under your name.
 
 ## Step 6: Start the site
 
@@ -146,12 +151,12 @@ Open these addresses in your browser:
 |---|---|
 | `http://localhost:4000/` | The English profile landing page. |
 | `http://localhost:4000/ar/` | The Arabic profile landing page. |
-| `http://localhost:4000/en/cv/` | The English CV, left to right, headed "Jane Doe" and "Senior Product Manager", with Experience, Education, Projects, and Skills sections. |
+| `http://localhost:4000/en/cv/` | The English CV, left to right, headed "Jane Doe" and "Senior Product Manager", with the email `jane.doe@example.com` in the header and Experience, Education, Projects, and Skills sections. |
 | `http://localhost:4000/ar/cv/` | The Arabic CV, laid out right to left, headed "جين دو". |
 
 On either page, use the floating language switcher to jump to the other language.
 
-The section content is still the Sherlock Holmes sample. Only the header shows your name.
+The section content is still the Sherlock Holmes sample. The name, title, and email in the header come from your `_config.yml`; the intro paragraph is still the sample in `_data/en/header.yml`.
 
 ## Step 8: Make it yours
 
@@ -161,11 +166,17 @@ With the server still running, open `_data/en/header.yml`, replace the paragraph
 
 Replace the rest of the sample content the same way, one file at a time, in both `_data/en/` and `_data/ar/`. Write the Arabic content in Arabic. If you copy English text into `_data/ar/`, the headings will be in Arabic but the body will stay in English. If a change breaks something, the validation report in the `jekyll serve` output lists the problems it found in your data files.
 
+Then put your own name, title, and email in `_config.yml` and restart the server.
+
+**Before you publish:** contact details shown on the CV are also published in `/resume.json`, `/<lang>/resume.json` and the CV page's JSON-LD. To keep email, phone and location out of those files, set `json_resume.privacy.export_contact_info: false`; see [Contact fields by privacy setting](../reference/json-resume-fields.md#contact-fields-by-privacy-setting).
+
 You now have a working two-language resume site.
+
+To start over, delete the `my-resume` and `jekyll-theme-resume-demo` folders and begin again at step 1.
 
 ## Where to go next
 
-- Look up what each field in the 13 data files means in [Data schemas](../reference/data-schemas.md).
+- Look up what each field in the 15 data files means in [Data schemas](../reference/data-schemas.md).
 - Look up every `_config.yml` key, including avatar, social links, and dark mode, in [Configuration](../reference/config.md).
 - Add a third language with [Add a language](../how-to/add-a-language.md).
 - If the build fails or a section is missing, see [Troubleshoot builds](../how-to/troubleshoot-builds.md).

@@ -2,7 +2,7 @@
 
 *Audience: site owners*
 
-Change UI text, fonts, error-page copy, or accepted "present" words for a language from your consuming site, without forking the theme. The six locale files ship inside the theme gem. Jekyll reads theme data first and then deep-merges the site's `_data/` over it; the site wins. For design background, see [multilingual and RTL design](../explanation/multilingual-and-rtl-design.md).
+Change UI text, fonts, error-page copy, or accepted "present" words for a language from your consuming site, without forking the theme. The six locale files ship inside the theme gem. Jekyll reads theme data first and then deep-merges the site's `_data/` over it; the site wins. Nested keys merge one by one, but arrays are replaced whole: overriding `months` or `present_values` requires the complete list, and with a one-item `months` array, dates in the other eleven months print as the raw value (for example `2024-03-15`). For design background, see [multilingual and RTL design](../explanation/multilingual-and-rtl-design.md).
 
 ## Change a few strings
 
@@ -22,9 +22,9 @@ Change UI text, fonts, error-page copy, or accepted "present" words for a langua
 
 1. Create a complete `_data/locales/<lang>.yml`. There is no theme file to merge with, so every key must be present.
 
-The validator checks the merged result: see [Overriding theme locales](../reference/locale-keys.md#overriding-theme-locales).
+## Check the result
 
-Arrays are replaced whole, never merged. Overriding `months` or `present_values` requires the complete list; a one-item `months` array leaves the other eleven months blank.
+Run `bundle exec jekyll build` and open the page you changed: the new text or font appears. The validator runs on the merged locale during the build; see [Overriding theme locales](../reference/locale-keys.md#overriding-theme-locales).
 
 ## Change a language's font
 
@@ -39,7 +39,7 @@ Fonts are locale data, not config, so no SCSS edit is needed for the CV pages. T
 
 ## Change error-page copy
 
-1. Override `error_pages` in your site's `_data/locales/<lang>.yml`. The structure is in the [data schemas reference](../reference/data-schemas.md).
+1. Override `error_pages` in your site's `_data/locales/<lang>.yml`. The structure is in [Locale keys](../reference/locale-keys.md#error_pages).
 
 ## Accept more "present" words
 

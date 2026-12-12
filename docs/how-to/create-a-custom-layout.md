@@ -28,9 +28,22 @@ This layout renders the resume sections in any configured language:
 {%- assign lang_cfg = site.languages[lang] -%}
 {% include data-loader.html path=lang_cfg.data_path %}
 <!DOCTYPE html>
-<html lang="{{ lang }}" dir="{{ locale.direction }}">
+<html lang="{{ lang | escape }}" dir="{{ locale.direction }}">
   <head>
     {% include shared-head.html %}
+    {% if site.disable_google_fonts != true and site.resume_theme != 'no-custom-fonts' %}
+      {% if locale.font_url != "" %}
+        <link href="{{ locale.font_url }}" rel="stylesheet">
+      {% else %}
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700%7COpen+Sans:400,300,800,700" rel="stylesheet">
+      {% endif %}
+    {% endif %}
+    <style>
+      :root {
+        {% if locale.font_family != "" %}--font-locale: {{ locale.font_family }};{% endif %}
+        --line-height-locale: {{ locale.line_height }};
+      }
+    </style>
     <link rel="stylesheet" href="{{ 'assets/css/cv-' | append: locale.direction | append: '.css' | relative_url }}">
     {% seo %}
   </head>
@@ -48,12 +61,7 @@ This layout renders the resume sections in any configured language:
 </html>
 ```
 
-What each part does:
-
-- The first four lines resolve the language and load that language's data into `resume_data`.
-- `dir="{{ locale.direction }}"` and the stylesheet name come from the locale, so one layout serves left-to-right and right-to-left languages: the page links `cv-ltr.css` or `cv-rtl.css`.
-- `shared-head.html` adds the charset, viewport, favicons, and the script that applies a saved dark-mode choice before the page paints.
-- The loop renders each section listed in `resume_section_order` that is switched on under `resume_section:` in `_config.yml`.
+The font link and `<style>` block give each language its web font and line height. What each include does is in the [includes reference](../reference/includes.md).
 
 ## Check it
 

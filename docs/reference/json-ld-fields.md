@@ -4,7 +4,7 @@
 
 Reference for the Schema.org JSON-LD block on each CV page: output shape, field mappings, visibility and privacy rules, and limits. To check the output, see [Validate structured data](../how-to/validate-structured-data.md).
 
-JSON-LD is metadata for search engines and other crawlers. It does not guarantee that an applicant tracking system (ATS) parses the CV, and it does not guarantee rich results in search. Crawlers decide for themselves what to use.
+JSON-LD is metadata for search engines and other crawlers. It does not guarantee applicant tracking system (ATS) parsing or rich results in search.
 
 ## Output
 
@@ -45,7 +45,7 @@ Every empty string, `nil`, empty array and empty object is dropped at every leve
 | `email`, `telephone` | `basics.email`, `basics.phone` | See [Visibility and privacy](#visibility-and-privacy). |
 | `address` (`PostalAddress`) | `basics.location` | `address` to `streetAddress`, `postalCode` to `postalCode`, `city` to `addressLocality`, `region` to `addressRegion`, `countryCode` to `addressCountry`. Omitted when no part is set. |
 | `sameAs` | `basics.profiles[].url` | Same order as the export. |
-| `worksFor` | `work[]` with `startDate` and no `endDate` | Current roles only. Entries with no dates are not current. Deduplicated by name, first-seen order. Type `Organization`. |
+| `worksFor` | `work[]` with `startDate` and no `endDate` | Roles with a `startDate` and no `endDate`. Entries with no dates are not current. An `enddate` the export cannot parse (such as `June 2021`) is dropped, so that ended role is listed. Deduplicated by name, first-seen order. Type `Organization`. |
 | `alumniOf` | `education[].institution` | Type `EducationalOrganization`, deduplicated by name. |
 | `hasCredential` | `certificates[]` | `EducationalOccupationalCredential` with `name`, `url`, `dateCreated` (from `date`) and `recognizedBy` (from `issuer`, only when present). |
 | `award` | `awards[].title` | List of text. |
@@ -69,13 +69,13 @@ Volunteering, projects, publications, references, interests, courses, associatio
 
 ## Coexistence with `jekyll-seo-tag`
 
-`{% seo %}` always emits its own `WebPage` JSON-LD and the page's only canonical link; it has no option to turn that off. The theme leaves it in place and does not emit a canonical link of its own. The `ProfilePage` `url` and `@id` equal the canonical URL.
+`{% seo %}` always emits its own `WebPage` JSON-LD and the page's only canonical link; it has no option to turn that off. The theme leaves it in place and does not emit a canonical link of its own. The `ProfilePage` `url` and `@id` equal the canonical URL of the language's first CV page. Other CV pages in the same language carry the same block, built from `languages.<lang>.data_path`.
 
-If `site.author` is set, `jekyll-seo-tag` publishes it as the `author` of its block. Set it to the same name as the CV so the two blocks agree.
+If `site.author` is set, `jekyll-seo-tag` publishes it as the `author` of its block. A value that differs from the CV name makes the two blocks disagree.
 
 ## Link to the Person microdata
 
-The `.wrapper` element in [`resume.html`](layouts.md#3-resumehtml-resume-every-language) is also a Schema.org `Person` (microdata). It carries `itemid` equal to the JSON-LD `Person.@id`, so parsers can merge the two into one Person. Its `telephone`, `email` and `address` follow the same contact-bar and looking-for-work rules as the JSON-LD block. `json_resume.privacy.export_contact_info` does not apply to the microdata, because it only describes values the page already shows.
+The `.wrapper` element in [`resume.html`](layouts.md#3-resumehtml-resume-every-language) is also a Schema.org `Person` (microdata). It carries `itemid` equal to the JSON-LD `Person.@id`, so parsers can merge the two into one Person. Its `telephone`, `email` and `address` follow the same contact-bar and looking-for-work rules as the JSON-LD block, except that `social_links.email` is also marked as `email` whenever it is configured. `json_resume.privacy.export_contact_info` does not apply to the microdata, because it only describes values the page already shows.
 
 ## Escaping
 

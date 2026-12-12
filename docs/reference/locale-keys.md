@@ -26,10 +26,10 @@ Every locale file has the same key set. The validator warns when a language's ef
 | `font_family` | CSS font stack emitted as `--font-locale`. Empty string keeps the theme's default stacks (Lora and Open Sans). |
 | `font_url` | Stylesheet URL for the font (usually Google Fonts). Empty string loads the default Lora and Open Sans stylesheet. |
 | `line_height` | Emitted as `--line-height-locale` for resume body text. |
-| `ui.*` | Every UI string the templates render: skip link, "Present", contact button, dark mode toggle label, language switcher label, `language_name` (the language's own name, shown in the switcher and on error page return links), `list_separator`, and more. |
+| `ui.*` | UI strings: `home`, `skip_to_content`, `photo_alt`, `present`, `date_of_birth`, `languages`, `contact_me`, `cv_button`, `not_looking_for_work`, `social_links`, `page_last_generated_on`, `cv_last_generated_on`, `at`, `credential_id`, `list_separator`, `dark_mode_toggle`, `language_switcher`, `language_name` (the language's own name, shown in the language switcher), `reload_page`, `error_nav_label` (the error page's navigation landmark label). |
 | `ui.section_titles.*` | One heading per resume section (`experience`, `education`, ... `links`, `publications`, `references`). |
 | `ui.social_labels.*` | Platform names: the accessible name (`aria-label`, `title`, screen-reader text) of each social icon and the labels of the print-only contact list. |
-| `error_pages."404"` / `"403"` / `"500"` / `"503"` | `title` and `message` for each HTTP error page. |
+| `error_pages."404"` / `"403"` / `"500"` / `"503"` | `title` and `message` for each HTTP error page. The theme generates 404, 403, and 500; a 503 page exists only if the site authors one. |
 | `present_values` | Case-insensitive words that mean "ongoing" in `enddate` fields. A match renders `ui.present` instead of a date. |
 | `date_format_mdy` | Pattern for full dates (`style="MDY"`: certifications, courses, publications, date of birth), using `{day}`, `{month}`, `{year}`. Defaults to `{month} {day}, {year}`. |
 | `months` | The 12 month names, January first. Dates render as `<month> <year>`; a year-only date renders as the year. |
@@ -53,7 +53,7 @@ error_pages:
 
 ## "Present" values
 
-An `enddate` may be a word meaning "ongoing" instead of a date. For a given language the accepted words are that language's effective locale `present_values` plus its `ui.present` label, compared case-insensitively. A language with no locale falls back to the `default_lang` locale. The shipped values:
+An `enddate` may be a word meaning "ongoing" instead of a date. The validator accepts that language's effective locale `present_values` plus its `ui.present` label, compared case-insensitively. The date formatter and the JSON Resume export match `present_values` (the export also always accepts `present`). A language with no locale falls back to the `default_lang` locale. The shipped values:
 
 | Language | `present_values` | `ui.present` |
 |---|---|---|
@@ -62,14 +62,14 @@ An `enddate` may be a word meaning "ongoing" instead of a date. For a given lang
 
 Read the other four in [`_data/locales/`](../../_data/locales). To accept more words, see [Override locale strings](../how-to/override-locale-strings.md#accept-more-present-words).
 
-The template side ([`_includes/date-formatter.html`](../../_includes/date-formatter.html)) matches `present_values`. If you change `ui.present`, include that label in `present_values` too: the validator accepts the label automatically, but the formatter checks only the list.
+A changed `ui.present` label that is missing from `present_values` passes validation, but [`_includes/date-formatter.html`](../../_includes/date-formatter.html) and the export do not treat it as ongoing.
 
 ## Overriding theme locales
 
 The six locale files ship inside the theme gem. Jekyll reads theme data first and then deep-merges the site's `_data/` over it; the site wins.
 
 - **Nested keys merge one by one.** A site file `_data/locales/<lang>.yml` containing only some keys changes those keys and leaves every other string intact.
-- **Arrays are replaced whole, never merged.** Overriding `months` or `present_values` requires the complete list; a one-item `months` array leaves the other eleven months blank.
+- **Arrays are replaced whole, never merged.** Overriding `months` or `present_values` requires the complete list; with a one-item `months` array, dates in the other eleven months print as the raw value (for example `2024-03-15`).
 - **A new language has no theme file to merge with,** so its `_data/locales/<lang>.yml` must contain every key.
 
 The validator builds each locale the same way (theme file, then site file deep-merged over it) and checks key parity on the merged result. A one-line override produces no warnings; an incomplete site-only locale does.

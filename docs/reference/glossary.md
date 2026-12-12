@@ -6,13 +6,13 @@ Definitions of terms used across the documentation, each linking to the page tha
 
 **active flag**: The boolean `active:` key on list items. `active: true` renders the item, `active: false` keeps it in the YAML but omits it from the HTML; interests are the exception and have no flag. See [data schemas](data-schemas.md).
 
-**canonical key vs alias**: The canonical key is the field name the templates actually render (for example `company`); an alias is another name the templates never read (for example `organization`). An entry that sets only an alias fails validation, and the error names the alias found. See [validator CLI](validator-cli.md).
+**canonical key vs alias**: The canonical key is the field name the templates actually render (for example `company`); an alias is another name the templates never read (for example `organization`). An entry that sets only an alias for a required field fails validation, and the error names the alias found; interests only warn, and header `about` is accepted without a message. See [validator CLI](validator-cli.md).
 
 **data-loader**: The include [`data-loader.html`](../../_includes/data-loader.html), which binds `resume_data` by walking `site.data` along a dot-separated data path. See [includes](includes.md).
 
 **data path**: The value of `languages.<lang>.data_path`, a dot-separated path to the folder under `_data/` holding that language's resume YAML files (for example `en` for `_data/en/`). See [config](config.md).
 
-**default language**: The `default_lang` setting (default `en`): the language used when a page has no `lang`, for the hreflang `x-default` link, and for error page button labels. See [config](config.md).
+**default language**: The `default_lang` setting (default `en`): it sets the language used when a page has no `lang`; the profile page served at `/`; the source of the root `/resume.json` and the `llms.txt` header; the hreflang `x-default` link; error page text; and the fallback locale for a language with no locale file. See [config](config.md#3-languages).
 
 **effective locale**: The locale a language actually uses after merging: the theme's `_data/locales/<lang>.yml` with the site's own `_data/locales/<lang>.yml` deep-merged over it. See [locale keys](locale-keys.md#overriding-theme-locales).
 
@@ -28,7 +28,7 @@ Definitions of terms used across the documentation, each linking to the page tha
 
 **profile page**: The standalone landing page rendered with `layout: profile`. See [layouts](layouts.md).
 
-**reference (primary) language**: The language every other language is compared against for parity checks: `--primary` (default `en`) if it has a locale, else `default_lang`, else the first language. See [validator CLI](validator-cli.md).
+**reference (primary) language**: The language every other language is compared against for parity checks: for locale keys, `--primary` (default `en`) if it has a locale, else `default_lang`, else the first language; for data files, `--primary` if it has a data folder, else the first language that has one. See [validator CLI](validator-cli.md).
 
 **resume page (CV)**: A page rendered with `layout: resume` plus `lang: <code>`; one layout serves every language. See [layouts](layouts.md).
 

@@ -36,7 +36,7 @@ A Jekyll theme that builds a multilingual resume/CV website from YAML files. It 
 None of these outputs guarantees ATS parsing or search rich results.
 
 > [!IMPORTANT]
-> JSON Resume and the JSON-LD in each CV page are on by default; turning off one does not turn off the other. Both, and the ATS export if enabled, can include your email, phone, location, and social links. Set `json_resume.privacy.export_contact_info: false` to leave out email, phone, location, and WhatsApp; other social links are still exported. See [what is exported](docs/reference/json-resume-fields.md#contact-fields-by-privacy-setting).
+> JSON Resume and the JSON-LD in each CV page are on by default; turning off one does not turn off the other. Both can include your email, phone, location, and social links; the ATS export, if enabled, can include your email, phone, and location. Set `json_resume.privacy.export_contact_info: false` to leave out email, phone, location, and WhatsApp; other social links are still exported. See [what is exported](docs/reference/json-resume-fields.md#contact-fields-by-privacy-setting).
 
 ## Requirements
 
@@ -128,7 +128,7 @@ Each language reads the folder named by its [`data_path`](docs/reference/config.
 - **Some summaries are hidden by default.** Set `enable_summary: true` to show experience, volunteering, and course summaries and project descriptions.
 - **A section needs two things to show:** `resume_section.<name>: true` and an entry in `resume_section_order`. Items in its data file also need `active: true` (except interests). The languages section also needs `resume_section.lang_header` off; when it is on, languages go in the header contact row, which needs `display_header_contact_info: true`.
 - **Restart `jekyll serve` after editing `_config.yml`.**
-- **Upgrading from v0.9.0?** The `resume-en` and `resume-ar` layouts and the `*_en` and `*_ar` config keys are gone, with no aliases. Follow the [migration guide](docs/how-to/migrate-v0.9-to-v1.0.md).
+- **Upgrading from v0.9.0?** The gem was renamed from `bilingual-jekyll-resume-theme` to `jekyll-theme-resume`, so change your `Gemfile` line and `theme:`. The `resume-en` and `resume-ar` layouts and the `*_en` and `*_ar` config keys are gone, with no aliases. Follow the [migration guide](docs/how-to/migrate-v0.9-to-v1.0.md).
 
 For other problems, see [Troubleshoot builds](docs/how-to/troubleshoot-builds.md).
 

@@ -2,7 +2,7 @@
 
 *Audience: theme developers*
 
-Annotated tree of the theme's code directories. The `docs/` directory is not listed; see the [documentation index](../README.md).
+Annotated tree of the theme's code directories. `.github/`, the `demo/` submodule, the gemspec, `_config.sample.yml` and `docs/` are not listed; for the docs, see the [documentation index](../README.md).
 
 ```text
 jekyll-theme-resume/
@@ -24,7 +24,7 @@ jekyll-theme-resume/
 │   ├── safe-url.html             # URL scheme allowlist (sets safe_url)
 │   ├── dark-mode-toggle.html     # Floating theme toggle
 │   ├── language-switcher.html    # Floating dropdown linking to every other configured language
-│   ├── social-links.html         # Social icons (email + 14 platforms)
+│   ├── social-links.html         # Social icons (email + 16 platforms)
 │   ├── print-social-links.html   # Print-only social links text list
 │   ├── hreflang.html             # Alternate-language SEO links
 │   ├── json-ld-resume.html       # Schema.org JSON-LD script for a CV page
@@ -58,13 +58,14 @@ jekyll-theme-resume/
 │
 ├── _plugins/
 │   ├── error_pages_generator.rb  # Synthesizes missing HTTP error pages
-│   ├── json_resume_generator.rb  # Publishes /<lang>/resume.json (and /resume.json for default_lang) via JsonResumeExporter, and site.json_ld_pages for the JSON-LD include
+│   ├── json_resume_generator.rb  # Publishes /<lang>/resume.json (and /resume.json for default_lang) via JsonResumeExporter, site.json_ld_pages for the JSON-LD include, and the opt-in /llms.txt and /exports/<lang>/resume.{txt,md}
 │   ├── resume_pages_generator.rb # Synthesizes missing CV/profile pages per language
 │   └── resume_validator.rb       # Build-time validation (on by default)
 │
 ├── lib/
 │   ├── jekyll-theme-resume.rb          # Gem entrypoint
 │   └── jekyll-theme-resume/
+│       ├── ats_text_renderer.rb    # Renders the JSON Resume export as plain text and Markdown
 │       ├── json_ld_builder.rb      # Maps the JSON Resume export to a Schema.org ProfilePage + Person
 │       ├── json_resume_exporter.rb # Maps resume data to a JSON Resume v1.0.0 document
 │       ├── resume_validator.rb   # Validator engine
@@ -76,6 +77,7 @@ jekyll-theme-resume/
 ├── bin/
 │   ├── validate-resume           # Validator CLI (gem executable)
 │   ├── check-data-keys           # Template checker (repository-only)
+│   ├── verify                    # Demo build, rake and gem build (repository checks; not shipped)
 │   └── release                   # Release script (not packaged)
 │
 ├── test/                         # Minitest suites; see reference/testing-suites.md

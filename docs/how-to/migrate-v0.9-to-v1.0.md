@@ -4,6 +4,19 @@
 
 Upgrade a site built on v0.9.0 to v1.0.0. v1.0.0 is a hard break: no aliases, shims, or fallback keys remain for the names below. Replace each one in your site.
 
+## Before you start: switch to the new gem name
+
+v0.9.0 and v1.0.0 shipped as `bilingual-jekyll-resume-theme`. The gem is now `jekyll-theme-resume` (renamed in v1.3.0), so upgrading the old gem never reaches current releases.
+
+1. In your `Gemfile`, replace the `bilingual-jekyll-resume-theme` line:
+   ```ruby
+   group :jekyll_plugins do
+     gem "jekyll-theme-resume"
+   end
+   ```
+2. In `_config.yml`, set `theme: jekyll-theme-resume`, and rename the old gem if it is listed under `plugins:`.
+3. Run `bundle install`.
+
 ## 1. Replace removed names
 
 | Removed (v0.9.0) | Replacement (v1.0.0) |
@@ -23,10 +36,11 @@ Upgrade a site built on v0.9.0 to v1.0.0. v1.0.0 is a hard break: no aliases, sh
 | `contact_info.address` / `address_ar` | `languages.<lang>.address` |
 | `avatar_alt_en` / `avatar_alt_ar` / `avatar_alt` | `languages.<lang>.avatar_alt` |
 | `site.avatar` | `site.avatar_url` |
+| `resume_dark_mode` | `dark_mode` (the old key is ignored, so the toggle disappears without a warning) |
 | `analytics.ga` | `analytics.gtag` or `analytics.gtm` |
 | `resume_section.recognition` (singular) | `resume_section.recognitions` |
 | `required_ruby_version >= 3.0.0` | `>= 3.3.0` |
-| A plain `gem "jekyll-theme-resume"` line (no longer enough on its own) | Put the line inside `group :jekyll_plugins do ... end`, or list the theme under `plugins:` in `_config.yml`, to load its generators and validator |
+| A plain `gem` line for the theme (no longer enough on its own) | Put the line inside `group :jekyll_plugins do ... end`, or list the theme under `plugins:` in `_config.yml`, to load its generators and validator |
 
 ## 2. Apply the additional removals
 
@@ -38,7 +52,7 @@ Upgrade a site built on v0.9.0 to v1.0.0. v1.0.0 is a hard break: no aliases, sh
 
 ## 3. Validate and build
 
-Run `bundle exec validate-resume _data` and `bundle exec jekyll build`.
+Run `bundle exec validate-resume _data` and `bundle exec jekyll build`. The upgrade is done when the validator reports no errors, the build prints no "layout does not exist" warning, and each CV page shows your name and sections.
 
 Watch for two silent failures:
 

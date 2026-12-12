@@ -8,7 +8,7 @@ The theme's layouts in [`_layouts/`](../../_layouts): what each one renders, how
 
 ## Overview & Layout Hierarchy
 
-Hand-authored pages select a layout in front matter. The theme also generates missing CV/profile pages; see [page configuration](config.md#3-languages). A resume page is `layout: resume` plus `lang: <code>`; there is no per-language layout.
+Hand-authored pages select a layout in front matter. [`_plugins/resume_pages_generator.rb`](../../_plugins/resume_pages_generator.rb) creates missing CV pages at each `languages.<lang>.url` and missing profile pages at `/` (default language) or `/<lang>/`; hand-authored pages take precedence (see [page configuration](config.md#3-languages)). A resume page is `layout: resume` plus `lang: <code>`; there is no per-language layout.
 
 ```text
 _layouts/default.html   (base shell: <head>, anti-FOUC, dark mode, footer)
@@ -49,13 +49,14 @@ The locale schema is in [Locale keys](locale-keys.md); the `languages` schema is
 - Includes [`shared-head.html`](../../_includes/shared-head.html), a stylesheet link to `assets/css/main.css`, `{% seo %}`, and the analytics includes.
 - Emits `<link rel="me">` when `site.social_links.mastodon` is set.
 - Includes [`dark-mode-toggle.html`](../../_includes/dark-mode-toggle.html) and [`language-switcher.html`](../../_includes/language-switcher.html) (also present on error pages unless disabled by site/page settings), and wraps content in `<main class="main-content" id="main-content">`.
+- The `<body>` classes are `layout-<name>` plus `page.class`. A footer shows `site.title` and the copyright years.
 
 ### 2. `profile.html` (Portfolio Landing)
 
 - **File:** [`_layouts/profile.html`](../../_layouts/profile.html)
 - **Role:** Standalone landing page, independent of `default.html` so its centering styles do not leak.
 - Same `lang` / `dir` resolution, skip link, dark mode toggle, and language switcher as `default.html`.
-- Uses `languages.<lang>.name`, optional `name_html`, and `about` for its header; the CV button points to `languages.<lang>.url`. Calls `hreflang.html` for translated profile pages sharing `t_id: profile`.
+- Uses `languages.<lang>.name`, optional `name_html`, and `about` for its header; the CV button points to `languages.<lang>.url` and is omitted when that is unset. The avatar renders when `resume_avatar: true`, and page content follows the button. Calls `hreflang.html` for translated profile pages sharing `t_id: profile`.
 - Social icons come from [`social-links.html`](../../_includes/social-links.html). When `social_links` is set, `contact_info.email` is set, and `social_links.email` is not, one extra labelled email icon is added.
 - Stylesheet [`assets/css/profile.scss`](../../assets/css/profile.scss) (compiled to `assets/css/profile.css`, linked directly in the layout's `<head>`), styled by [`_sass/_profile-page.scss`](../../_sass/_profile-page.scss).
 
@@ -63,6 +64,7 @@ The locale schema is in [Locale keys](locale-keys.md); the `languages` schema is
 
 - **File:** [`_layouts/resume.html`](../../_layouts/resume.html)
 - **Role:** The resume for any configured language, LTR or RTL.
+- **Body class:** `theme-<resume_theme>` (`theme-` when unset).
 - **Head:**
   - `<html lang="{{ lang }}" dir="{{ locale.direction }}">`.
   - Loads `locale.font_url` when set, else the default Lora and Open Sans stylesheet; neither loads when `disable_google_fonts: true` or `resume_theme: no-custom-fonts`.
@@ -70,7 +72,10 @@ The locale schema is in [Locale keys](locale-keys.md); the `languages` schema is
   - Links `assets/css/cv-{{ locale.direction }}.css`, so LTR locales get `cv-ltr.css` and RTL locales get `cv-rtl.css`.
   - Includes [`hreflang.html`](../../_includes/hreflang.html), `{% seo %}`, [`json-ld-resume.html`](../../_includes/json-ld-resume.html) (after `{% seo %}`), and the analytics head include.
 - **Person microdata:** the `.wrapper` element is a Schema.org `Person` with `itemid` set to the JSON-LD Person `@id` (`<site url>/<path>/#person`), so parsers merge it with the JSON-LD block. The `itemid` is omitted when no absolute URL is available. Microdata `telephone` and `address` are emitted only when `display_header_contact_info: true`; `email` also when `resume_looking_for_work: true`. This is the same rule as the [JSON Resume export](json-resume-fields.md#visibility-and-privacy).
-- **Header:** avatar (when `resume_avatar: true`), `lang_cfg.name`, the contact row (when `display_header_contact_info: true`), the header language list (when `display_header_contact_info: true` and `resume_section.lang_header` is set), `lang_cfg.resume_title`, social icons (when `social_links` is set), the `header.yml` intro (when `lang_cfg.header_intro: true`), and the contact button (per `resume_looking_for_work`).
+- **Header:** avatar (when `resume_avatar: true`), `lang_cfg.name`, the contact row (when `display_header_contact_info: true`), the header language list (when `display_header_contact_info: true` and `resume_section.lang_header` is set), `lang_cfg.resume_title`, social icons (when `social_links` is set), the `header.yml` intro (when `lang_cfg.header_intro: true`), and the contact button.
+- **Contact button:** `resume_looking_for_work: true` shows a "Contact me" `mailto:` button, `false` shows a "not looking" badge, unset shows nothing.
+- **Live contacts:** with `enable_live: true`, `contact_info.phone_live` and `email_live` replace `phone` and `email` when set.
+- **LinkedIn:** with `resume_section.linkedin_header`, the contact row also shows `social_links.linkedin` as a short URL.
 - **Contact row:** icon first, then text, in every direction. Phone numbers and emails carry `dir="ltr"`. The date of birth goes through [`date-formatter.html`](../../_includes/date-formatter.html).
 - **Body:** loops `site.resume_section_order` through [`resume-section.html`](../../_includes/resume-section.html), then the print-only social links section when `resume_print_social_links` is set.
 - **Footer:** localized "last generated" line and, when `enable_live == false`, a print-only footer with the page's permalink.
@@ -79,9 +84,9 @@ The locale schema is in [Locale keys](locale-keys.md); the `languages` schema is
 
 - **File:** [`_layouts/error.html`](../../_layouts/error.html), extends `default.html`. Used by `404.html`, `403.html`, and `500.html`.
 - Reads `page.code` (default `"404"`) and server-renders a single heading/message block in `default_lang`.
-- On `DOMContentLoaded`, the inline script removes `site.baseurl` from the start of `window.location.pathname`, then checks whether the rest begins with a configured `/<lang>/` prefix (so `/portfolio/ar/missing` on a `baseurl: /portfolio` site shows Arabic). It updates the block’s text, `lang`, and `dir`, plus the Home button’s label and destination. It does not use browser language or a stored preference.
-- With JavaScript disabled, or without a matching prefix, the default-language content remains. The script changes the error block, not the outer page’s language or switcher label.
-- The single Home link prefers the selected language’s `layout: profile` page, then `languages.<lang>.url`, then `/`. Reload is shown for `500`, `503`, or `page.show_reload: true`; its label remains in the default locale.
+- On `DOMContentLoaded`, the inline script removes `site.baseurl` from the start of `window.location.pathname`, then checks whether the rest begins with a configured `/<lang>/` prefix (so `/portfolio/ar/missing` on a `baseurl: /portfolio` site shows Arabic). It updates the block’s text, `lang`, and `dir`, plus the Home button’s label and destination, the Reload label, and the navigation landmark’s `aria-label`, `lang`, and `dir`. It does not use browser language or a stored preference.
+- With JavaScript disabled, or without a matching prefix, the default-language content remains. The script changes the error block and its navigation, not the outer page’s language or switcher label.
+- The single Home link prefers the selected language’s `layout: profile` page, then `languages.<lang>.url`, then `/`. Reload is shown for `500`, `503`, or `page.show_reload: true`.
 - There is no search form or per-language return-link list in the current error layout. Search is not currently supported.
 - [`_plugins/error_pages_generator.rb`](../../_plugins/error_pages_generator.rb) creates missing `404.html`, `403.html`, and `500.html`. A manual `layout: error`, `code: 503` page is supported but is not generated automatically. Load the theme through the Gemfile’s `:jekyll_plugins` group or the config’s `plugins:` list.
 

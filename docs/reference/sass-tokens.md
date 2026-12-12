@@ -36,6 +36,7 @@ Steps: [Override Sass partials](../how-to/override-sass-partials.md).
 - **File:** [`_sass/_variables.scss`](../../_sass/_variables.scss)
 - **Role:** Font stacks and default sizes. Only `$white` and `$text_color` are read (by `_base.scss`, as fallbacks for `--bg-color` and `--text-color`); the other variables are currently unused.
 - **Variables:**
+  - `$black`: declared but not used.
   - `$white`, `$text_color`: color fallbacks. They are not declared with `!default`, so they cannot be configured with `@use ... with`.
   - `$container-width: 980px !default;`, `$grid-gutter: 10px !default;`, `$body-font`, `$mono-font`, `$body-font-size: 13px !default;`: declared but not used by any partial or entrypoint.
 
@@ -48,7 +49,12 @@ Steps: [Override Sass partials](../how-to/override-sass-partials.md).
 - **Key Mixins:**
   - `@mixin media_mobile` (`max-width: 600px`)
   - `@mixin media_larger_than_mobile` (`min-width: 600px`)
-  - `@mixin sans`, `@mixin serif`, `@mixin section_border`
+  - `@mixin media_max($width)`, `@mixin media_min($width)`
+  - `@mixin sans`, `sans_light`, `sans_regular`, `sans_bold`, `sans_extrabold`
+  - `@mixin serif`, `serif_regular`, `serif_bold`
+  - `@mixin section_border`, `section_border_thin` (print)
+  - `@mixin clearfix`
+  - `@mixin cv-button-base`: shared skin of `.contact-button` and `.cv-button`
 
 ---
 
@@ -96,8 +102,8 @@ Steps: [Override Sass partials](../how-to/override-sass-partials.md).
 - **File:** [`_sass/_resume-rtl.scss`](../../_sass/_resume-rtl.scss)
 - **Role:** Language-neutral RTL overrides scoped under `html[dir="rtl"]`, loaded last by `cv-rtl.scss`. Serves Arabic, Urdu, and any future RTL locale.
 - **Key Overrides:**
-  - Flips horizontal floats, text alignments, borders, and margins.
-  - Repositions timeline bullets and contact icons for RTL reading order.
+  - Right-aligns section content, floats the job title right and the social links left, and flips the social icon margins.
+  - Moves list indentation to the right and sets the languages table to `rtl`.
   - Resets `letter-spacing` to `normal` on headings.
   - Sets no `font-family` or `line-height`; those come from the locale CSS variables.
 
@@ -109,7 +115,7 @@ Steps: [Override Sass partials](../how-to/override-sass-partials.md).
 
 - **File:** [`_sass/_profile-page.scss`](../../_sass/_profile-page.scss)
 - **Role:** Styles for the dedicated portfolio landing page layout ([`_layouts/profile.html`](../../_layouts/profile.html)) and entrypoint [`assets/css/profile.scss`](../../assets/css/profile.scss).
-- **Architecture:** Provides clean, unconstrained vertical centering, avatar, bio typography, and CV action button without duplicating universal footer or SVG icon styles (which are loaded from [`_all-pages.scss`](../../_sass/_all-pages.scss)).
+- **Architecture:** Provides unconstrained vertical centering, avatar, bio typography, and CV action button without duplicating universal footer or SVG icon styles (which are loaded from [`_all-pages.scss`](../../_sass/_all-pages.scss)).
 
 ---
 
@@ -120,6 +126,7 @@ Steps: [Override Sass partials](../how-to/override-sass-partials.md).
 - **Key Features:**
   - Shared icon-link sizing, hover animations, and `.page-footer` spacing. Shared rules live here and `.sr-only` lives in `_base.scss`.
   - Complete dark-mode-aware typography rules for markdown content in `.main-content` (headings, paragraphs, blockquotes, tables, lists, and code blocks).
+  - Header contact icons (`.header-contact-info`) and the error-page styles (`.error-page`).
 
 ---
 
@@ -144,25 +151,25 @@ Shared color styles use CSS custom properties defined on `:root` in [`_sass/_dar
 | `--text-muted` | `#999` | `#888888` | Secondary copy, timestamps, and details |
 | `--text-light` | `#646464` | `#aaaaaa` | Tertiary descriptive text |
 | `--border-color` | `#c7c7c7` | `#333333` | Section dividers and card borders |
-| `--card-bg` | `#efefef` | `#1e1e1e` | Button backgrounds and code blocks |
+| `--card-bg` | `#efefef` | `#1e1e1e` | Blockquote, code block and table header backgrounds |
 | **Links & Navigation** | | | |
-| `--link-color` | `#333` | `#e0e0e0` | Interactive hyperlinks |
+| `--link-color` | `#333` | `#e0e0e0` | Resume and footer links (`.main-content` links use `--accent-color`) |
 | `--link-hover` | `#9c9c9c` | `#ffffff` | Hyperlink hover color |
-| `--link-hover-color` | `var(--link-hover)` | `var(--link-hover)` | Hyperlink hover alias |
+| `--link-hover-color` | `var(--link-hover)` | `var(--link-hover)` | Resume item link hover |
 | **Accent & Brand** | | | |
 | `--accent-color` | `#3064a9` | `#6ba4e8` | Primary accents and focus outlines |
 | `--accent-contrast-text` | `#ffffff` | `#121212` | Text and focus outline against the accent background |
 | `--accent-hover` | `#307EA9` | `#8cbcf3` | Accent hover state |
-| `--accent-hover-color` | `var(--accent-hover)` | `var(--accent-hover)` | Accent hover alias |
-| `--social-hover-color` | `var(--accent-hover)` | `var(--accent-hover)` | Social icons hover color |
-| `--about-color` | `var(--text-light)` | `var(--text-light)` | Executive summary / about text color |
+| `--accent-hover-color` | `var(--accent-hover)` | `var(--accent-hover)` | `.main-content` link hover |
+| `--social-hover-color` | `var(--accent-hover)` | `var(--accent-hover)` | Icon link hover text color (icon fill uses `--icon-hover-fill`) |
+| `--about-color` | `var(--text-light)` | `var(--text-light)` | Profile page `.about` text |
 | **Footer** | | | |
-| `--footer-text-color` | `var(--text-muted)` | `var(--text-muted)` | Footer copyright typography |
-| `--footer-link-color` | `var(--link-color)` | `var(--link-color)` | Footer hyperlink color |
+| `--footer-text-color` | `var(--text-muted)` | `var(--text-muted)` | Footer text |
+| `--footer-link-color` | `var(--link-color)` | `var(--link-color)` | Footer links |
 | **Icons & Graphics** | | | |
-| `--icon-fill` | `#333` | `#e0e0e0` | Social and contact SVG icon fill |
-| `--icon-fill-muted` | `#555555` | `#888888` | Muted secondary icon fill |
-| `--icon-fill-dark` | `#000` | `#ffffff` | Dark/prominent icon fill |
+| `--icon-fill` | `#333` | `#e0e0e0` | No visible effect: its only rule targets `.icon`, which no shipped icon has |
+| `--icon-fill-muted` | `#555555` | `#888888` | Social icon fill |
+| `--icon-fill-dark` | `#000` | `#ffffff` | Base for `--header-icon-fill` and `--icon-hover-fill` |
 | `--icon-hover-fill` | `var(--icon-fill-dark)` | `var(--icon-fill-dark)` | Icon hover fill |
 | `--header-icon-fill` | `var(--icon-fill-dark)` | `var(--icon-fill-dark)` | Header contact icon fill |
 | **Buttons (.contact-button, .cv-button)** | | | |
@@ -174,7 +181,6 @@ Shared color styles use CSS custom properties defined on `:root` in [`_sass/_dar
 | `--selection-bg` | `rgba(51, 51, 51, .8)` | `rgba(107, 164, 232, .5)` | Highlighted text background |
 | `--selection-color` | `#fff` | `#ffffff` | Highlighted text color |
 | **Dark Mode Toggle Component** | | | |
-| `--toggle-btn-bg` | `transparent` | `transparent` | Toggle button background |
 | `--toggle-btn-border` | `var(--border-color)` | `var(--border-color)` | Toggle button border |
 | `--toggle-btn-color` | `var(--text-color)` | `var(--text-color)` | Toggle button icon color |
 | `--toggle-btn-hover-bg` | `var(--button-bg)` | `var(--button-bg)` | Toggle button hover background |
@@ -204,6 +210,8 @@ Why activation has two tiers: [Dark mode approach](../explanation/dark-mode-appr
    }
    ```
 
+The same blocks also match `[data-color-scheme="dark"]`, `[data-theme="dark"]` and `html.dark` on any element. To override a dark system preference, set `data-theme="light"` or `data-color-scheme="light"` on `<html>`. `class="light"` does not override it.
+
 ### Print Media Resets
 
 When printing to physical paper or PDF, [`_sass/_dark-mode.scss`](../../_sass/_dark-mode.scss) enforces a strict print reset:
@@ -224,7 +232,7 @@ When printing to physical paper or PDF, [`_sass/_dark-mode.scss`](../../_sass/_d
     --text-color: #000000 !important;
     --border-color: #c7c7c7 !important;
     --card-bg: #fff !important;
-    /* ...every other color token (text, link, accent, icon, button, selection) is reset the same way */
+    /* ...the other text, link, accent, icon, button and selection tokens follow */
   }
   html,
   body {
@@ -240,14 +248,14 @@ When printing to physical paper or PDF, [`_sass/_dark-mode.scss`](../../_sass/_d
 }
 ```
 
-The block resets every color token to black, white, or grey values, whichever scheme the page is pinned to, forces `html` and `body` to `#fff` and `#000`, and hides the toggle.
+The block resets the color tokens to black, white, or grey values (`--selection-bg` becomes `transparent`; `--accent-contrast-text` is not reset), whichever scheme the page is pinned to, forces `html` and `body` to `#fff` and `#000`, and hides the toggle.
 
 ---
 
 ## WCAG 2.2 Accessibility & High-Contrast Standards
 
 - **Contrast:** see [Accessibility decisions](../explanation/accessibility-decisions.md) for the pair-based contrast rule; [accessibility-coverage.md](accessibility-coverage.md) lists current limitations and verification steps.
-- **Focus Rings:** Interactive elements feature high-contrast visible focus outlines:
+- **Focus Rings:** Interactive elements have visible focus outlines:
   ```scss
   :focus-visible {
     outline: 2px solid var(--accent-color, #3064a9);

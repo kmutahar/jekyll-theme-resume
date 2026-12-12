@@ -8,6 +8,6 @@ Show a one-line summary of the languages you speak in the resume header, instead
 2. In each language's `languages.yml`, give every language you want shown `active: true` and a `descrp_short` value (for example `descrp_short: "Native"`).
 3. Rebuild. The header shows `Language (descrp_short)` entries joined by the locale's list separator, and the standalone Languages section is hidden.
 
-To show a full Languages section instead, set `resume_section.lang_header: false` and `resume_section.languages: true`.
+To show a full Languages section instead, set `resume_section.lang_header: false` and `resume_section.languages: true`, and list `languages` in `resume_section_order`.
 
 The fields of `languages.yml` are in the [data schemas reference](../reference/data-schemas.md).

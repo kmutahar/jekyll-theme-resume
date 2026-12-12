@@ -2,7 +2,7 @@
 
 *Audience: site owners and theme developers*
 
-Find the symptom you see, then work through its checks.
+Find the symptom you see, then work through its checks. After a fix, run `bundle exec validate-resume _data` and rebuild: the problem is solved when the message is gone.
 
 ## A section is not rendering on my resume
 
@@ -18,7 +18,7 @@ A section file exists in the reference language and not in another (or the rever
 
 ## `Locale es: Missing key(s) vs. 'en' locale: ...`
 
-The merged `es` locale lacks keys the reference has. For a shipped language this means a site override replaced a parent hash with a non-hash value; for a site-only language, add the listed keys.
+The merged `es` locale lacks keys the reference has. For a shipped language, either a site override added a new key to the reference locale only (add it to the other languages too), or an override replaced a parent hash with a non-hash value. For a site-only language, add the listed keys.
 
 ## `No locale found for 'it'` / `Data directory '_data/it' for language 'it' does not exist.`
 

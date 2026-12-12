@@ -4,7 +4,7 @@
 
 The theme's reusable partials in [`_includes/`](../../_includes): what each one renders and its parameters.
 
-`avatar.html`, `date-formatter.html` and `resume-section.html` resolve language from an optional `include.lang`, then `page.lang`, `site.default_lang`, or `en`; the other locale-aware includes skip `include.lang`. See [accessibility coverage](accessibility-coverage.md) for current labeling limitations. See [`layouts.md`](layouts.md#language-resolution).
+`avatar.html`, `date-formatter.html` and `resume-section.html` resolve language from an optional `include.lang`, then `page.lang`, `site.default_lang`, or `en`. `json-ld-resume.html` uses only `include.lang`, with no fallback, and `grouped-item-list.html` passes its `include.lang` to `date-formatter.html`. The other locale-aware includes ignore `include.lang`. See [accessibility coverage](accessibility-coverage.md) for current labeling limitations. See [`layouts.md`](layouts.md#language-resolution).
 
 ---
 
@@ -32,7 +32,7 @@ _layouts/resume.html
  └── print-social-links.html (print-only text list)
 ```
 
-`default.html` and `profile.html` use `shared-head.html`, their own inline stylesheet `<link>` (`main.css` / `profile.css`), the analytics includes, `dark-mode-toggle.html`, and `language-switcher.html`.
+`default.html` and `profile.html` use `shared-head.html`, the analytics includes, `dark-mode-toggle.html`, `language-switcher.html`, and `safe-url.html`. `profile.html` also uses `hreflang.html`, `avatar.html`, and `social-links.html`. Each links its stylesheet directly, with no include: `default.html` (and therefore error pages) `assets/css/main.css`, `profile.html` `assets/css/profile.css`.
 
 ---
 
@@ -42,9 +42,10 @@ _layouts/resume.html
 
 - **Consumed by:** every layout.
 - Charset, viewport, and `color-scheme` meta.
+- **JSON Resume discovery:** on `layout: resume` pages with an export, a `<link rel="alternate" type="application/json">`.
 - **Anti-FOUC script:** reads `localStorage['color-scheme']` synchronously and sets `data-color-scheme` / `data-theme` on `<html>` before CSS loads.
-- **Favicons:** `favicon`, `apple_touch_icon`, `favicon_32`, `favicon_16`, and the web manifest, all through `relative_url`.
-- **Robots:** `noindex noarchive nosnippet noimageindex` when `page.noindex: true`.
+- **Favicons:** `favicon`, `apple_touch_icon`, `favicon_32`, `favicon_16`, all through `relative_url`. The web manifest path is fixed at `assets/favicon/resume/site.webmanifest`.
+- **Robots:** `noindex noarchive nosnippet noimageindex` when `page.noindex: true`, otherwise `all`.
 
 ### 1a. `json-ld-resume.html`
 
@@ -55,11 +56,6 @@ _layouts/resume.html
 - **Escaping:** the script is already JSON-escaped (`<` as `\u003c`). Print it as is; do not pass it through `jsonify` or `escape`.
 - **Override:** a site can replace the include by adding `_includes/json-ld-resume.html`. The override then owns the output and its escaping. See [JSON-LD fields](json-ld-fields.md).
 
-### 2. Stylesheet links (inline in each layout)
-
-- `default.html` (therefore also error pages) links `assets/css/main.css` directly, no include.
-- `profile.html` links `assets/css/profile.css` directly, no include.
-
 ### 3. `avatar.html`
 
 - **Consumed by:** `resume.html` and `profile.html` when `site.resume_avatar == true`.
@@ -68,16 +64,16 @@ _layouts/resume.html
 - **Alt text:** `languages.<lang>.avatar_alt`, then `languages.<lang>.name`, then `locale.ui.photo_alt`.
 - **Link:** wraps the image in a link to `site.avatar_link` (default `/`) with `site.avatar_link_target` (default `_self`), unless `site.avatar_link: false` or `link=false`. `avatar_link` may use `http`, `https`, `mailto` or `tel`; any other scheme renders the image unlinked.
 
-### 3a. `safe-url.html`
-
-- **Consumed by:** `avatar.html`, `social-links.html`, and the Mastodon `rel="me"` link in `default.html` and `profile.html`.
-- **Parameters:** `url` (value to check), `schemes` (comma-separated allowlist, e.g. `"http,https"`).
-- **Output:** sets `safe_url` to the trimmed value, or nil when it is blank or disallowed. A value containing `:` must start with an allowed scheme (case-insensitive); a value without `:` is a relative path and passes. `ResumeValidator` applies the same rule to config.
-
 ```liquid
 {% include avatar.html lang=lang %}
 {% include avatar.html link=false class="avatar-large" %}
 ```
+
+### 3a. `safe-url.html`
+
+- **Consumed by:** `avatar.html`, `social-links.html`, the header LinkedIn link in `resume.html`, and the Mastodon `rel="me"` link in `default.html` and `profile.html`.
+- **Parameters:** `url` (value to check), `schemes` (comma-separated allowlist, e.g. `"http,https"`).
+- **Output:** sets `safe_url` to the trimmed value, or nil when it is blank or disallowed. A value containing `:` must start with an allowed scheme (case-insensitive); a value without `:` is a relative path and passes. `ResumeValidator` applies the same rule to config.
 
 ### 4. `dark-mode-toggle.html`
 
@@ -91,15 +87,15 @@ _layouts/resume.html
 - **Consumed by:** `resume.html`, `default.html`, `profile.html`. Present on error pages too. Hidden when `site.resume_language_switcher: false` or front matter sets `language_switcher: false`.
 - Renders as a `<details class="language-switcher">`/`<summary class="language-switcher-trigger">` disclosure — zero JavaScript. The trigger's visible label is the current locale's `ui.language_switcher`; opening it reveals a `<nav class="language-switcher-panel">` with one link for every entry in `site.languages` except the current one, each labelled with the target locale's `ui.language_name`.
 - **Link resolution per target language:** the page in `site.pages` with the same `t_id` and the target `lang`; otherwise `languages.<lang>.url`.
-- Fixed top-left in every locale, LTR and RTL alike (the dark mode toggle is fixed top-right); positions no longer mirror by direction. Hidden in print.
+- Fixed top-left in every locale, LTR and RTL alike (the dark mode toggle is fixed top-right); positions do not mirror by direction. Hidden in print.
 - Loop variables are prefixed `switch_`; see [Liquid pitfalls](../explanation/architecture.md#liquid-pitfalls) for why.
 
 ### 6. `date-formatter.html`
 
-- **Consumed by:** `resume-section.html` (every date) and `resume.html` (date of birth).
-- **Parameters:** `date` (required), `style` (`"MY"` default: `<month> <year>`; `"MDY"`: `<month> <day>, <year>`), `lang` (default: active language).
+- **Consumed by:** `resume-section.html` (certification, course and publication dates), `grouped-item-list.html` (role dates), and `resume.html` (date of birth). Education, recognition and association `year` and project `duration` print as written.
+- **Parameters:** `date` (required), `style` (`"MY"` default: `<month> <year>`; `"MDY"`: a full date ordered by the locale's [`date_format_mdy`](locale-keys.md)), `lang` (default: active language).
 - A `date` matching any of the locale's `present_values` (case-insensitive) renders `locale.ui.present`.
-- Otherwise the formatter splits the ISO value itself (it does not use Liquid's `date` filter; see [Liquid pitfalls](../explanation/architecture.md#liquid-pitfalls)): `YYYY-MM-DD` renders `<month> <year>` (or `<month> <day>, <year>` with `MDY`), `YYYY-MM` renders `<month> <year>`, `YYYY` renders the year, and anything else is printed as written. YAML date objects behave like `YYYY-MM-DD`.
+- Otherwise the formatter splits the ISO value itself (it does not use Liquid's `date` filter; see [Liquid pitfalls](../explanation/architecture.md#liquid-pitfalls)): `YYYY-MM-DD` renders `<month> <year>` (or the `date_format_mdy` order with `MDY`), `YYYY-MM` renders `<month> <year>`, `YYYY` renders the year, and anything else is printed as written. YAML date objects behave like `YYYY-MM-DD`.
 - Tested in [`test/test_rendered_site.rb`](../../test/test_rendered_site.rb).
 
 ```liquid
@@ -112,6 +108,7 @@ _layouts/resume.html
 
 - **Consumed by:** `resume.html` and `profile.html`, inside `<ul class="social-links">`, when `site.social_links` is set.
 - `email` renders a `mailto:` link with `itemprop="email"`. Every other platform in `_data/social_networks.yml` opens in a new tab with `rel="noopener nofollow noreferrer"`.
+- Values pass through `safe-url.html`: `email` accepts a bare address or `mailto:`, others only `http` and `https`. A disallowed value renders no icon.
 - Every icon link carries `aria-label`, `title`, and a `.sr-only` text span, all taken from the page locale's `ui.social_labels.<key>` (falling back to the English `label` in `_data/social_networks.yml`).
 - `profile.html` adds one extra email icon for `contact_info.email` only when `social_links.email` is not set, so the profile never shows two email icons.
 
@@ -119,6 +116,7 @@ _layouts/resume.html
 
 - **Consumed by:** `resume.html` print-only section when `site.resume_print_social_links` is set.
 - One line per configured platform (including `email`), labelled from `locale.ui.social_labels`, with the value wrapped in `<span dir="ltr">`.
+- Applies no URL scheme filter (values print as escaped text) and has no English label fallback.
 
 ### 9. `hreflang.html`
 
@@ -133,8 +131,9 @@ _layouts/resume.html
 
 ### 11. `analytics-head.html` & `analytics-body.html`
 
-- **Head:** Google Tag Manager (`site.analytics.gtm`) or Google Analytics 4 (`site.analytics.gtag`). Universal Analytics (`analytics.ga`) is retired; use `analytics.gtag` for GA4.
-- **Body:** the GTM `<noscript><iframe>` right after `<body>` in every layout.
+- **Consumed by:** `resume.html`, `default.html`, `profile.html`.
+- **Head:** Google Tag Manager (`site.analytics.gtm`) or Google Analytics 4 (`site.analytics.gtag`); `gtm` wins when both are set. Universal Analytics (`analytics.ga`) is retired; use `analytics.gtag` for GA4.
+- **Body:** the GTM `<noscript><iframe>` near the start of `<body>`, after the skip link.
 
 ### 12. `vendors/` (SVG Icons)
 
@@ -179,7 +178,7 @@ The same `t_id` also lets the language switcher find the exact counterpart page 
 Inside every branch:
 
 - The heading is `locale.ui.section_titles.<name>`.
-- Dates go through `date-formatter.html`; a blank `enddate` renders as the locale's "Present" in Experience and Volunteering (courses omit the end date).
+- Certification, course, publication and role dates go through `date-formatter.html`; a blank `enddate` renders as the locale's "Present" in Experience and Volunteering (courses omit the end date).
 - When `locale.direction == 'rtl'`, URLs and credential IDs are wrapped in `dir="ltr"`.
 - Only items with `active: true` render; an item without the flag is hidden (`interests.yml` has no flag).
 
@@ -199,9 +198,11 @@ Inside every branch:
 | `interests` | `interests` | `interests.yml` | `resume_data.interests` |
 | `languages` | `languages` (and `lang_header` not `true`) | `languages.yml` | `resume_data.languages` |
 | `links` | `links` | `links.yml` | `resume_data.links` |
+| `publications` | `publications` | `publications.yml` | `resume_data.publications` |
+| `references` | `references` | `references.yml` | `resume_data.references` |
 
 ### Shared Grouped Items (`grouped-item-list.html`)
 
-Experience and Volunteering both call this include with `items` and `lang`. It filters `active: true`, groups by `company`, and sorts roles within each group by `startdate` descending. Explicit `durations[].duration` strings take precedence over formatted start/end dates. Summaries require `enable_summary: true`.
+Experience and Volunteering both call this include with `items` and `lang`. It filters `active: true`, groups by `company`, and sorts roles within each group by `startdate` descending. Explicit `durations[].duration` strings take precedence over formatted start/end dates. Role summaries require `enable_summary: true`, which also gates course summaries and project descriptions. Education, recognition, association and publication summaries always show.
 
 To add a section, see [Add a resume section](../how-to/add-a-section.md).

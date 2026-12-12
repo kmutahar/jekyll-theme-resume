@@ -6,8 +6,7 @@ Reference for the localized JSON Resume export: configuration, visibility, field
 
 The theme generates one JSON Resume document per configured language at
 `/<lang>/resume.json`. It also generates `/resume.json` from the default language.
-These are static build outputs, prefixed by `baseurl` when served. Existing YAML
-keys and HTML layouts continue working without migration.
+These are static build outputs, prefixed by `baseurl` when served.
 
 ## Configuration
 
@@ -58,12 +57,13 @@ Two settings decide what personal data leaves in `resume.json`: `display_header_
 | `basics.profiles[].username` | `social_usernames.<network>` | Exported with its profile | Exported with its profile | Exported with its profile |
 | `contact_info.dob` | `contact_info.dob` | Never exported | Never exported | Never exported |
 
-Things to know before publishing:
+Limits:
 
 - A postal address is exported whenever the CV header shows contact details, even if you only meant to show it on the page. Set `export_contact_info: false` to keep address, phone and email out of the JSON.
-- `export_contact_info: false` does not touch the HTML. The CV still shows whatever `display_header_contact_info` shows.
+- `export_contact_info: false` does not change the visible contact row or the microdata: the CV still shows whatever `display_header_contact_info` shows. It does remove the address from the page's meta description.
+- The CV and profile pages' meta description carries the address only when contact details are public; see [Languages](config.md#3-languages).
 - Only WhatsApp is treated as a contact channel. Any other `social_links` entry (for example a Telegram handle) is public in the JSON unless you remove it from `social_links`.
-- Free-form text (summaries, references, highlights) is exported as written. The setting does not redact it.
+- Free-form text (summaries, references, highlights) keeps its wording. The setting does not redact it.
 
 The export is a supported subset of the CV, not a lossless representation; see [the data-driven model](../explanation/data-driven-model.md).
 
@@ -124,7 +124,7 @@ layouts during Jekyll rendering.
 
 Links must resolve to absolute HTTP(S) URLs. Local paths use `site.url` and
 `site.baseurl`; without `site.url`, relative links are omitted with a warning.
-Social profile URLs must already be absolute. Invalid email addresses, country
+Social profile URLs must already be absolute. URLs containing user info (`user@host`) are rejected. Country codes must be uppercase ISO 3166-1 alpha-2. Invalid email addresses, country
 codes, dates, and URLs are omitted with contextual warnings that do not print
 field values. Empty fields, arrays, objects, and sections are omitted.
 
@@ -137,9 +137,10 @@ is the build timestamp in UTC. Schema validation is distinct from source YAML va
 the document is skipped and no discovery link is emitted.
 
 Associations, standalone courses, generic links, date of birth, skill narrative
-descriptions, education honors/summaries, certificate IDs/expiration, and
+descriptions, education honors/summaries, certificate IDs/expiration,
+volunteering and education `location`, numeric skill `level`, and
 free-form display date ranges have no mapping in this exporter. Publications and
-references export exactly as authored, with no extra fields; a publication's `summary` is exported regardless of `enable_summary`. References are
+references export their wording unchanged apart from the [text normalization](#dates-text-and-urls) above, with no extra fields; a publication's `summary` is exported regardless of `enable_summary`. References are
 public once exported, so include only what each referee agreed to publish. Nested certificate courses
 remain internal data and are not exported.
 

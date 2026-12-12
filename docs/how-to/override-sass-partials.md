@@ -21,6 +21,8 @@ The accent color is a CSS custom property, defined once per color scheme in `_sa
 3. `:root[data-color-scheme="dark"]` and its aliases: the dark palette when a visitor pins dark mode.
 4. `:root[data-color-scheme="light"]` and its aliases: the light palette when a visitor pins light mode.
 
-`--accent-hover-color` and `--social-hover-color` follow `--accent-hover`, so leave them alone. Printed pages reset every color to black and white, so the accent color does not print. Pick a dark-scheme color with enough contrast against the dark background; see [Accessibility decisions](../explanation/accessibility-decisions.md).
+`--accent-hover-color` and `--social-hover-color` follow `--accent-hover`, so leave them unless you want a different hover color. Set color overrides on `:root` (and the scheme selectors above): the alias tokens are resolved there, so an override on an inner element does not reach them. Printed pages reset the accent color, so it does not print. Pick a dark-scheme color with enough contrast against the dark background; see [Accessibility decisions](../explanation/accessibility-decisions.md).
+
+Rebuild and open a CV page in light and dark mode: links and accents show the new color.
 
 To change a language's font, do not edit SCSS; see [Override locale strings](override-locale-strings.md).
