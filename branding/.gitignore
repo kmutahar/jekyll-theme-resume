@@ -1,0 +1,5 @@
+# Made by source/make.sh
+logo/*.png
+web/*.png
+web/*.ico
+source/.venv/
