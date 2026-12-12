@@ -1,6 +1,15 @@
-# jekyll-theme-resume
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/logo/stacked-on-dark.svg">
+    <img src="branding/logo/stacked-color.svg" alt="jekyll-theme-resume" width="220">
+  </picture>
+</h1>
+
+<div align="center">
 
 [![CI Test Suite](https://github.com/kmutahar/jekyll-theme-resume/actions/workflows/ci.yml/badge.svg)](https://github.com/kmutahar/jekyll-theme-resume/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/kmutahar/jekyll-theme-resume?display_name=tag)](https://github.com/kmutahar/jekyll-theme-resume/releases) [![Gem Version](https://badge.fury.io/rb/jekyll-theme-resume.svg?icon=si%3Arubygems)](https://badge.fury.io/rb/jekyll-theme-resume)
+
+</div>
 
 A Jekyll theme that builds a multilingual resume/CV website from YAML files. It ships English, Arabic, Spanish, French, German, and Urdu (left-to-right and right-to-left), and you can add any other language from your site alone.
 
