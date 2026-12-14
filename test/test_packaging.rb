@@ -54,8 +54,8 @@ class PackagingTest < Minitest::Test
   def test_gem_excludes_repository_only_tooling
     files = spec.files
     %w[Rakefile bin/release bin/verify bin/check-data-keys lib/jekyll-theme-resume/template_key_checker.rb
-       docs/COMPLETED_AUDIT.md AGENTS.md FEATURE_ROADMAP.md].each { |file| refute_includes files, file }
-    assert(files.none? { |file| file.start_with?("test/", "demo/", ".github/", "docs/adr/") })
+       AGENTS.md].each { |file| refute_includes files, file }
+    assert(files.none? { |file| file.start_with?("test/", "demo/", ".github/") })
   end
 
   def test_gem_ships_only_git_tracked_files

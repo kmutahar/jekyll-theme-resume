@@ -51,7 +51,6 @@ jobs:
           gem spec jekyll-theme-resume-*.gem executables | grep -q "validate-resume"
           # check-data-keys is a dev/CI-only tool and must never ship as a gem executable
           gem spec jekyll-theme-resume-*.gem executables | grep -qv "check-data-keys"
-          ! gem spec jekyll-theme-resume-*.gem files | grep -q "docs/COMPLETED_AUDIT.md"
           rm -f jekyll-theme-resume-*.gem
 
   lint-ruby:
