@@ -28,7 +28,7 @@ jobs:
     # 2. Set up the Ruby environment.
     # setup-ruby is the official way to manage Ruby versions in GitHub Actions.
     - name: Set up Ruby
-      uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+      uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
       with:
         ruby-version: '3.4'
         bundler-cache: true # Automatically runs 'bundle install' and caches gems
@@ -36,7 +36,7 @@ jobs:
     # 3. Authenticate to RubyGems.org with a short-lived OIDC token (Trusted Publishing).
     # The gem's Trusted Publisher on rubygems.org must list this repo and publish.yml.
     - name: Configure RubyGems credentials
-      uses: rubygems/configure-rubygems-credentials@dc5a8d8553e6ee01fc26761a49e99e733d17954a # v2.1.0
+      uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
 
     # 4. Build the gem from the .gemspec and push it to RubyGems.org.
     - name: Publish to RubyGems
@@ -54,7 +54,7 @@ jobs:
     # 6. Automatically create a GitHub Release for the pushed tag (e.g. v0.8.0),
     # setting the release body description from RELEASE_NOTES.md and attaching the built .gem asset.
     - name: Create GitHub Release & Upload Gem Artifact
-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
       with:
         body_path: RELEASE_NOTES.md
         files: "*.gem"
