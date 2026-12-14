@@ -4,6 +4,43 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [1.4.1] - 2026-12-14
+
+### Added
+* Add the project logo header ([`2b3010a`](https://github.com/kmutahar/jekyll-theme-resume/commit/2b3010aa17604bdf3531649183b5cf35b384c8e6))
+
+* Add the project logo kit ([`631fbdf`](https://github.com/kmutahar/jekyll-theme-resume/commit/631fbdf9c805b3dd77ca52de2a8168d7255a8f01))
+
+
+### Changed
+* Retire roadmap, audit log and ADRs, and tidy AGENTS.md ([`833e4f1`](https://github.com/kmutahar/jekyll-theme-resume/commit/833e4f179049b78aa88e3bd0c54433c3ee81ecca))
+
+* Bump the github-actions group across 1 directory with 3 updates ([`0c84075`](https://github.com/kmutahar/jekyll-theme-resume/commit/0c8407563d9a029833ef627ee8b0747fc8aee042))
+
+* Correct docs against the current code ([`8f8d70b`](https://github.com/kmutahar/jekyll-theme-resume/commit/8f8d70b13c59440bee20e960c320a3f1c3e5bba0))
+
+* Rewrite README from the gem template ([`3b81860`](https://github.com/kmutahar/jekyll-theme-resume/commit/3b818608fa6ea53077a6ff8fd8fbe0fbc5796fe6))
+
+* Trigger site rebuild on release ([`7320601`](https://github.com/kmutahar/jekyll-theme-resume/commit/7320601c955ec29495e6ef8ce5a0f2c0d23b3c08))
+
+* Bump demo to 0666371 ([`a65289c`](https://github.com/kmutahar/jekyll-theme-resume/commit/a65289c37df76cb0e49575acc1bbbc6d3312389f))
+
+* Point project links at the website ([`9812bc9`](https://github.com/kmutahar/jekyll-theme-resume/commit/9812bc97242ddd5763e64efa025a8672080d4030))
+
+* Note immutable releases ([`9431543`](https://github.com/kmutahar/jekyll-theme-resume/commit/943154383ade3180b08ce5baf2ebe150a49c3094))
+
+
+### Fixed
+* Make color token aliases take effect ([`7892011`](https://github.com/kmutahar/jekyll-theme-resume/commit/78920119bd68f7aa6e60fc93af512eaf08f8bdd3))
+
+* Exclude bin/verify from the gem ([`ca4b431`](https://github.com/kmutahar/jekyll-theme-resume/commit/ca4b431b9abc154e23bb0d445f6caff561ca0524))
+
+* Fail on missing or unreadable config ([`8a6ec36`](https://github.com/kmutahar/jekyll-theme-resume/commit/8a6ec364ca7e2733d2bdf7fe7552917c42d1ca1e))
+
+* Translate navigation label and reload button ([`0528b29`](https://github.com/kmutahar/jekyll-theme-resume/commit/0528b29a39b86b6fb5f765b6fd08a47683ae431c))
+
+* Keep private address out of page descriptions ([`a4ceaee`](https://github.com/kmutahar/jekyll-theme-resume/commit/a4ceaee8fd7a34a856be54fac5ef0dc77c907a88))
+
 ## [1.4.0] - 2026-12-02
 
 ### Added
@@ -556,6 +593,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Initial commit (New Theme Template) ([`00af662`](https://github.com/kmutahar/jekyll-theme-resume/commit/00af6628dfec7aefe0ef7d7083bf98c9713a5ffd))
 
+[1.4.1]: https://github.com/kmutahar/jekyll-theme-resume/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/kmutahar/jekyll-theme-resume/compare/v1.3.3...v1.4.0
 [1.3.3]: https://github.com/kmutahar/jekyll-theme-resume/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/kmutahar/jekyll-theme-resume/compare/v1.3.1...v1.3.2
