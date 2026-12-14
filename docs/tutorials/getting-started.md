@@ -8,7 +8,7 @@ In this tutorial you start from an empty folder and end with an English and Arab
 
 You need:
 
-- **Theme version 1.3.0 or newer.** This tutorial is written for 1.4.0.
+- **Theme version 1.3.0 or newer.** This tutorial is written for 1.4.1.
 - **[Ruby](https://www.ruby-lang.org/en/documentation/installation/) 3.3.0 or newer.** The theme's CI tests Ruby 3.3, 3.4, and 4.0.
 - **[Bundler](https://bundler.io/)**, which installs Jekyll and the theme for you. The theme needs Jekyll `~> 4.4`, and Bundler installs it automatically.
 - **[Git](https://git-scm.com/downloads)**, used in step 5 to download the sample resume data.
