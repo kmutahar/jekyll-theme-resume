@@ -28,7 +28,7 @@ jobs:
     # 2. Set up the Ruby environment.
     # setup-ruby is the official way to manage Ruby versions in GitHub Actions.
     - name: Set up Ruby
-      uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
       with:
         ruby-version: '3.4'
         bundler-cache: true # Automatically runs 'bundle install' and caches gems
@@ -54,7 +54,7 @@ jobs:
     # 6. Automatically create a GitHub Release for the pushed tag (e.g. v0.8.0),
     # setting the release body description from RELEASE_NOTES.md and attaching the built .gem asset.
     - name: Create GitHub Release & Upload Gem Artifact
-      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
       with:
         body_path: RELEASE_NOTES.md
         files: "*.gem"
